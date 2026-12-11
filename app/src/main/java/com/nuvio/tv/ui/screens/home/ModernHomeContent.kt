@@ -1114,6 +1114,11 @@ fun ModernHomeContent(
                 onFirstFrameRendered = onFirstFrameRenderedLambda
             )
 
+            com.nuvio.tv.ui.components.CoverStarfield()
+            if (!isHeroTrailerPlayingFullscreenState.value) {
+                com.nuvio.tv.ui.components.HeroStarfieldOverlay(modifier = Modifier.fillMaxSize())
+            }
+
             val heroMetadataModifier = remember(rowHorizontalPadding, rowsViewportHeight) {
                 Modifier
                     .align(Alignment.BottomStart)

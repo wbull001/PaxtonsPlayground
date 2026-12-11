@@ -241,6 +241,9 @@ class PlayerViewModel @Inject constructor(
 
     fun stopAndRelease() {
         postPlayRecommendationController.stop()
+        // Paxton's Playground: the screen calls this when the viewer leaves the player, so the
+        // save made while releasing is the exit save (last-10-minutes rule for movies).
+        controller.ppExitingPlayer = true
         controller.stopAndRelease()
     }
 

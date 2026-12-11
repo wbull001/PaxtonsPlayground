@@ -8,7 +8,7 @@
     <!-- HomeScreen -->
     <string name="home_no_addons">Inga tillägg installerade. Lägg till ett tillägg för att komma igång.</string>
     <string name="home_no_catalog_addons">Inga tillägg med kataloger installerade. Installera ett katalogtillägg för att se innehåll.</string>
-    <string name="auth_notice_nuvio_logged_out">Du har loggats ut från Nuvio. Logga in igen.</string>
+    <string name="auth_notice_nuvio_logged_out">Du har loggats ut från Paxton\'s Playground. Logga in igen.</string>
     <string name="auth_notice_trakt_logged_out">Du har loggats ut från Trakt. Anslut igen.</string>
     <string name="error_generic">Ett fel uppstod</string>
 
@@ -226,37 +226,37 @@
     <string name="update_channel_beta_description">Tidiga versioner som kan innehålla fel, göra att funktioner slutar fungera eller bete sig oväntat.</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
     <string name="about_privacy_policy_subtitle">Visa vår integritetspolicy</string>
-    <string name="support_nuvio_name">Stöd Nuvio</string>
-    <string name="about_supporters_contributors">Stöd Nuvio</string>
+    <string name="support_nuvio_name">Stöd Paxton\'s Playground</string>
+    <string name="about_supporters_contributors">Stöd Paxton\'s Playground</string>
     <string name="about_supporters_contributors_subtitle">Stöd projektet och se vilka som har bidragit</string>
     <string name="about_licenses_attributions">Licenser och erkännanden</string>
     <string name="about_licenses_attributions_subtitle">Datakällor, tack och Android-licenser</string>
     <string name="licenses_attributions_title">Licenser och erkännanden</string>
-    <string name="licenses_attributions_subtitle">Dataleverantörer, tjänster och licenser för uppspelning på Android som Nuvio TV använder.</string>
+    <string name="licenses_attributions_subtitle">Dataleverantörer, tjänster och licenser för uppspelning på Android som Paxton\'s Playground använder.</string>
     <string name="licenses_attributions_section_app">APPENS LICENS</string>
     <string name="licenses_attributions_section_data">DATA OCH TJÄNSTER</string>
     <string name="licenses_attributions_section_playback">LICENSER FÖR UPPSPELNING PÅ ANDROID</string>
     <string name="licenses_attributions_section_ui">GRÄNSSNITTSBIBLIOTEK</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Används för att göra bakgrunder suddiga. Skapat av Chris Banes. Licensierat under Apache License, version 2.0.</string>
-    <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
+    <string name="licenses_attributions_nuvio_title">Paxton\'s Playground</string>
     <string name="licenses_attributions_nuvio_body">Källkoden och licensvillkoren finns i projektets kodarkiv. Licensierat under GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio använder TMDB:s API för metadata om filmer och serier, bilder, trailrar, rollistor, produktionsuppgifter, samlingar och rekommendationer. Produkten använder TMDB:s API men är varken godkänd eller certifierad av TMDB.</string>
+    <string name="licenses_attributions_tmdb_body">Paxton\'s Playground använder TMDB:s API för metadata om filmer och serier, bilder, trailrar, rollistor, produktionsuppgifter, samlingar och rekommendationer. Produkten använder TMDB:s API men är varken godkänd eller certifierad av TMDB.</string>
     <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">Nuvio ansluter till Trakt för kontoverifiering, visningshistorik, synkronisering av uppspelningspositioner, biblioteksdata, betyg, listor och kommentarer. Nuvio har ingen anknytning till Trakt och är inte godkänt av Trakt.</string>
+    <string name="licenses_attributions_trakt_body">Paxton\'s Playground ansluter till Trakt för kontoverifiering, visningshistorik, synkronisering av uppspelningspositioner, biblioteksdata, betyg, listor och kommentarer. Paxton\'s Playground har ingen anknytning till Trakt och är inte godkänt av Trakt.</string>
     <string name="licenses_attributions_simkl_title">Simkl</string>
-    <string name="licenses_attributions_simkl_body">Nuvio ansluter till Simkl för kontoverifiering, bevakningslistor, visningshistorik, uppspelningspositioner och automatisk registrering av det du ser. Simkl tillhandahåller visningsdata för film, TV och anime. Nuvio har ingen anknytning till Simkl och är inte godkänt av Simkl.</string>
+    <string name="licenses_attributions_simkl_body">Paxton\'s Playground ansluter till Simkl för kontoverifiering, bevakningslistor, visningshistorik, uppspelningspositioner och automatisk registrering av det du ser. Simkl tillhandahåller visningsdata för film, TV och anime. Paxton\'s Playground har ingen anknytning till Simkl och är inte godkänt av Simkl.</string>
     <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio ansluter till Premiumize för kontoverifiering, åtkomst till molnbiblioteket, cachekontroller och uppspelning från molnet. Nuvio har ingen anknytning till Premiumize och är inte godkänt av Premiumize.</string>
+    <string name="licenses_attributions_premiumize_body">Paxton\'s Playground ansluter till Premiumize för kontoverifiering, åtkomst till molnbiblioteket, cachekontroller och uppspelning från molnet. Paxton\'s Playground har ingen anknytning till Premiumize och är inte godkänt av Premiumize.</string>
     <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio ansluter till TorBox för kontoverifiering, åtkomst till molnbiblioteket, cachekontroller och uppspelning från molnet. Nuvio har ingen anknytning till TorBox och är inte godkänt av TorBox.</string>
+    <string name="licenses_attributions_torbox_body">Paxton\'s Playground ansluter till TorBox för kontoverifiering, åtkomst till molnbiblioteket, cachekontroller och uppspelning från molnet. Paxton\'s Playground har ingen anknytning till TorBox och är inte godkänt av TorBox.</string>
     <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">Nuvio använder MDBList för betyg, visningshistorik och registrering av uppspelning. Nuvio har ingen anknytning till MDBList och är inte godkänt av MDBList.</string>
+    <string name="licenses_attributions_mdblist_body">Paxton\'s Playground använder MDBList för betyg, visningshistorik och registrering av uppspelning. Paxton\'s Playground har ingen anknytning till MDBList och är inte godkänt av MDBList.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
-    <string name="licenses_attributions_introdb_body">Nuvio hämtar tidskoder från IntroDB:s API för att kunna hoppa över intron, sammanfattningar, eftertexter och förhandsvisningar. Tidskoderna kommer från användarna. Nuvio har ingen anknytning till IntroDB och är inte godkänt av IntroDB.</string>
+    <string name="licenses_attributions_introdb_body">Paxton\'s Playground hämtar tidskoder från IntroDB:s API för att kunna hoppa över intron, sammanfattningar, eftertexter och förhandsvisningar. Tidskoderna kommer från användarna. Paxton\'s Playground har ingen anknytning till IntroDB och är inte godkänt av IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio använder IMDb Non-Commercial Datasets, däribland title.ratings.tsv.gz, för IMDb-betyg och röstantal. Informationen tillhandahålls av IMDb (https://www.imdb.com) och används med tillstånd. Enligt IMDb:s villkor får uppgifterna användas för personligt, icke-kommersiellt bruk.</string>
+    <string name="licenses_attributions_imdb_body">Paxton\'s Playground använder IMDb Non-Commercial Datasets, däribland title.ratings.tsv.gz, för IMDb-betyg och röstantal. Informationen tillhandahålls av IMDb (https://www.imdb.com) och används med tillstånd. Enligt IMDb:s villkor får uppgifterna användas för personligt, icke-kommersiellt bruk.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Används som uppspelningsmotor på Android. Licensierad under Apache License, version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -283,7 +283,7 @@
     <string name="tracking_accounts_title">Konton</string>
     <string name="tracking_accounts_subtitle">Anslut och hantera tjänster för visningshistorik</string>
     <string name="tracking_sources_title">Källor</string>
-    <string name="tracking_sources_subtitle">Välj varifrån Nuvio hämtar ditt bibliotek och dina uppspelningspositioner. Det du tittar på registreras hos alla anslutna tjänster.</string>
+    <string name="tracking_sources_subtitle">Välj varifrån Paxton\'s Playground hämtar ditt bibliotek och dina uppspelningspositioner. Det du tittar på registreras hos alla anslutna tjänster.</string>
     <string name="tracking_trakt_features_title">Trakt-funktioner</string>
     <string name="tracking_trakt_features_subtitle">Historik, recensioner och rekommendationer från Trakt</string>
     <string name="tracking_simkl_features_title">Simkl-funktioner</string>
@@ -321,8 +321,8 @@
     <string name="tracking_status_connecting">Ansluter</string>
     <string name="tracking_finish_connection">Slutför godkännandet av anslutningen</string>
     <string name="tracking_connecting_provider">Ansluter till %1$s…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta uppspelningspositioner och Fortsätt titta från. Det du tittar på registreras fortfarande hos alla anslutna tjänster.</string>
-    <string name="tracking_library_source_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta ditt bibliotek från. Det du tittar på registreras hos alla anslutna tjänster.</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Välj vilken tjänst Paxton\'s Playground ska hämta uppspelningspositioner och Fortsätt titta från. Det du tittar på registreras fortfarande hos alla anslutna tjänster.</string>
+    <string name="tracking_library_source_dialog_subtitle">Välj vilken tjänst Paxton\'s Playground ska hämta ditt bibliotek från. Det du tittar på registreras hos alla anslutna tjänster.</string>
     <string name="tracking_trakt_progress_required">Tillgängligt när Trakt är källa för uppspelningspositioner</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -356,21 +356,21 @@
     <string name="action_close">Stäng</string>
 
     <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Stöd Nuvio</string>
-    <string name="supporters_contributors_subtitle">Människorna bakom Nuvio och bidragsgivarna som bygger det för TV och mobil.</string>
+    <string name="supporters_contributors_title">Stöd Paxton\'s Playground</string>
+    <string name="supporters_contributors_subtitle">Människorna bakom Paxton\'s Playground och bidragsgivarna som bygger det för TV och mobil.</string>
     <string name="supporters_contributors_supporters_copy">Supportrar och donatorer hjälper projektet framåt, finansierar infrastruktur och skapar utrymme för ambitiösa funktioner.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio kommer att fortsätta vara gratis och ha öppen källkod. Genom att stödja projektet kan du bidra till arbetstiden och infrastrukturen bakom det.</string>
+    <string name="supporters_contributors_donate_copy">Paxton\'s Playground kommer att fortsätta vara gratis och ha öppen källkod. Genom att stödja projektet kan du bidra till arbetstiden och infrastrukturen bakom det.</string>
     <string name="supporters_contributors_donation_progress_title">Månadens server- och underhållskostnader</string>
     <string name="supporters_contributors_donation_progress_complete">Kostnaderna är täckta. Ytterligare bidrag går nu till utvecklingen.</string>
     <string name="supporters_contributors_donation_progress_remaining">När målet är uppnått går ytterligare bidrag till utvecklingen.</string>
     <string name="supporters_contributors_loading_donation_progress">Hämtar insamlingsstatus…</string>
-    <string name="supporters_contributors_donate_button">Donera till Nuvio</string>
+    <string name="supporters_contributors_donate_button">Donera till Paxton\'s Playground</string>
     <string name="supporters_contributors_qr_title">Skanna för att donera</string>
-    <string name="supporters_contributors_qr_subtitle">Öppna länken på din telefon för att stödja Nuvio.</string>
+    <string name="supporters_contributors_qr_subtitle">Öppna länken på din telefon för att stödja Paxton\'s Playground.</string>
     <string name="supporters_contributors_qr_hint">Rikta kameran mot QR-koden eller använd knappen nedan.</string>
     <string name="supporters_contributors_back_button">Tillbaka till detaljer</string>
-    <string name="supporter_membership_title">Stödmedlemskap i Nuvio</string>
-    <string name="supporter_membership_description">Ditt stöd hjälper till att betala för infrastrukturen och den fortsatta utvecklingen, så att Nuvios grundfunktioner kan förbli gratis för alla.</string>
+    <string name="supporter_membership_title">Stödmedlemskap i Paxton\'s Playground</string>
+    <string name="supporter_membership_description">Ditt stöd hjälper till att betala för infrastrukturen och den fortsatta utvecklingen, så att Paxton\'s Playgrounds grundfunktioner kan förbli gratis för alla.</string>
     <string name="supporter_membership_view">Visa medlemskap</string>
     <string name="supporter_membership_manage">Hantera medlemskap</string>
     <string name="supporter_membership_refresh">Uppdatera</string>
@@ -383,7 +383,7 @@
     <string name="supporter_membership_tier_supporter">Supporter</string>
     <string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
     <string name="supporter_membership_connected_title">Patreon är anslutet</string>
-    <string name="supporter_membership_connected_description">Inget aktivt Nuvio-medlemskap hittades på det här Patreon-kontot. Visa tillgängliga medlemskap eller uppdatera efter att du har ändrat ditt medlemskap på Patreon.</string>
+    <string name="supporter_membership_connected_description">Inget aktivt Paxton\'s Playground-medlemskap hittades på det här Patreon-kontot. Visa tillgängliga medlemskap eller uppdatera efter att du har ändrat ditt medlemskap på Patreon.</string>
     <string name="supporter_membership_scan_support">Skanna för att visa medlemskap</string>
     <string name="supporter_membership_scan_support_description">Öppna sidan för stödmedlemskap på din telefon.</string>
     <string name="supporter_membership_scan_manage">Skanna för att hantera medlemskapet</string>
@@ -398,13 +398,13 @@
     <string name="supporters_no_message">Inget meddelande delat.</string>
     <string name="supporters_level_supporter">Supporter</string>
     <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Stöder Nuvio sedan %1$s</string>
-    <string name="supporters_since_unknown">Stolt stödmedlem i Nuvio</string>
+    <string name="supporters_since">Stöder Paxton\'s Playground sedan %1$s</string>
+    <string name="supporters_since_unknown">Stolt stödmedlem i Paxton\'s Playground</string>
     <string name="supporters_open_donations">Öppna donationssidan</string>
     <string name="sponsors_loading">Läser in sponsorer…</string>
     <string name="sponsors_empty">Inga sponsorer har hittats än.</string>
     <string name="sponsors_error_title">Det gick inte att läsa in sponsorerna</string>
-    <string name="sponsors_detail_copy">Sponsorerna hjälper Nuvio att utvecklas genom att stödja olika delar av arbetet.</string>
+    <string name="sponsors_detail_copy">Sponsorerna hjälper Paxton\'s Playground att utvecklas genom att stödja olika delar av arbetet.</string>
     <string name="sponsors_channel_unavailable">Sponsorns kanal är inte tillgänglig.</string>
     <string name="sponsors_open_channel">Öppna sponsorns kanal</string>
     <string name="contributors_loading">Laddar GitHub-bidragsgivare…</string>
@@ -985,7 +985,7 @@
     <string name="debrid_disconnect">Koppla från</string>
     <string name="debrid_device_auth_connected">%1$s är ansluten på den här enheten.</string>
     <string name="debrid_device_auth_starting">Startar säker inloggning…</string>
-    <string name="debrid_device_auth_instructions">Skanna QR-koden och ange koden för att godkänna Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Skanna QR-koden och ange koden för att godkänna Paxton\'s Playground.</string>
     <string name="debrid_device_auth_code_copied">Koden har kopierats.</string>
     <string name="debrid_device_auth_waiting">Väntar på godkännande…</string>
     <string name="debrid_device_auth_failed">Det gick inte att starta inloggningen.</string>
@@ -1173,11 +1173,11 @@
     <string name="trakt_watch_progress_title">Uppspelningsposition</string>
     <string name="trakt_watch_progress_subtitle">Välj vilken källa som används för att återuppta uppspelningen och för Fortsätt titta.</string>
     <string name="trakt_watch_progress_dialog_title">Uppspelningsposition</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Välj om Trakt eller Nuvio Sync ska användas för att återuppta uppspelningen och för Fortsätt titta. Trakt fortsätter att registrera vad du ser.</string>
+    <string name="trakt_watch_progress_dialog_subtitle">Välj om Trakt eller Paxton\'s Playground Sync ska användas för att återuppta uppspelningen och för Fortsätt titta. Trakt fortsätter att registrera vad du ser.</string>
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">Paxton\'s Playground Sync</string>
     <string name="trakt_watch_progress_trakt_selected">Uppspelningspositionen hämtas nu från Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Uppspelningspositionen hämtas nu från Nuvio Sync</string>
+    <string name="trakt_watch_progress_nuvio_selected">Uppspelningspositionen hämtas nu från Paxton\'s Playground Sync</string>
     <string name="trakt_continue_watching_window">Tidsintervall för Fortsätt titta</string>
     <string name="trakt_continue_watching_subtitle">Hur långt tillbaka i Trakt-historiken Fortsätt titta ska söka</string>
     <string name="trakt_unaired_next_up">Kommande avsnitt som ännu inte sänts</string>
@@ -1193,7 +1193,7 @@
     <string name="trakt_stat_watched_hours">Tittartid i timmar</string>
     <string name="trakt_disconnect">Koppla från</string>
     <string name="trakt_disconnect_title">Koppla från Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Detta kopplar från ditt Trakt-konto från Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Detta kopplar från ditt Trakt-konto från Paxton\'s Playground.</string>
     <string name="trakt_login">Logga in</string>
     <string name="trakt_retry">Försök igen</string>
     <string name="trakt_back">Tillbaka</string>
@@ -1265,11 +1265,11 @@
     <string name="profile_addons">tillägg</string>
     <string name="profile_plugins">insticksmoduler</string>
     <string name="profile_choose_avatar">Välj avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Du kan ange egna bildadresser för avatarer i Nuvios webbpanel.</string>
+    <string name="profile_custom_avatar_web_panel_note">Du kan ange egna bildadresser för avatarer i Paxton\'s Playgrounds webbpanel.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Bakgrund</string>
     <string name="profile_choose_background">Välj profilbakgrund</string>
-    <string name="profile_background_member_note">Du kan ange adresser till egna bakgrundsbilder i Nuvios webbpanel.</string>
+    <string name="profile_background_member_note">Du kan ange adresser till egna bakgrundsbilder i Paxton\'s Playgrounds webbpanel.</string>
     <string name="profile_background_normal">Normal</string>
     <string name="profile_background_custom">Egen</string>
     <string name="profile_avatar_none_selected">Ingen avatar vald</string>
@@ -1841,7 +1841,7 @@
     <string name="catalog_see_all_empty_subtitle">Prova en annan katalog eller kom tillbaka senare</string>
 
     <!-- LayoutSelectionScreen -->
-    <string name="layout_selection_welcome">Välkommen till Nuvio</string>
+    <string name="layout_selection_welcome">Välkommen till Paxton\'s Playground</string>
     <string name="layout_selection_subtitle">Välj layout för startsidan</string>
     <string name="layout_selection_continue">Fortsätt</string>
 
@@ -1859,7 +1859,7 @@
     <string name="update_unknown_sources">Tillåt installation från okända källor för att fortsätta.</string>
     <!-- AccountScreen -->
     <string name="account_title">Konto</string>
-    <string name="account_sign_in_description">Logga in för att synkronisera bibliotek, uppspelningspositioner, tillägg och insticksmoduler mellan enheter. När Trakt inte är anslutet synkroniseras biblioteket med Nuvio Sync. Uppspelningspositionerna kan synkroniseras med antingen Trakt eller Nuvio Sync.</string>
+    <string name="account_sign_in_description">Logga in för att synkronisera bibliotek, uppspelningspositioner, tillägg och insticksmoduler mellan enheter. När Trakt inte är anslutet synkroniseras biblioteket med Paxton\'s Playground Sync. Uppspelningspositionerna kan synkroniseras med antingen Trakt eller Paxton\'s Playground Sync.</string>
     <string name="account_sync_code_title">Synkkod</string>
     <string name="account_sync_code_description">Synkronisera mellan enheter utan att skapa ett konto.</string>
     <string name="account_linked_devices">Länkade enheter (%1$d)</string>
@@ -2229,7 +2229,7 @@
     <!-- Missing: AddonManager -->
     <string name="addon_install_success">%1$s har installerats</string>
     <string name="addon_tracking_consent_title">Spårningstillägg</string>
-    <string name="addon_tracking_consent_body">%1$s är ett spårningstillägg. Nuvio skickar information till tillägget om vad du spelar upp, pausar och stoppar samt uppspelningspositionen, vad du lägger till i eller tar bort från biblioteket och vad du markerar som sett eller osett. Informationen skickas utanför Nuvio och hanteras av tilläggets utvecklare och den tjänst som tillägget ansluter till.</string>
+    <string name="addon_tracking_consent_body">%1$s är ett spårningstillägg. Paxton\'s Playground skickar information till tillägget om vad du spelar upp, pausar och stoppar samt uppspelningspositionen, vad du lägger till i eller tar bort från biblioteket och vad du markerar som sett eller osett. Informationen skickas utanför Paxton\'s Playground och hanteras av tilläggets utvecklare och den tjänst som tillägget ansluter till.</string>
     <string name="addon_tracking_consent_checkbox">Jag samtycker till att dela min visningsaktivitet och mitt bibliotek med det här tillägget</string>
     <string name="addon_tracking_consent_checked">Markerat</string>
     <string name="addon_tracking_consent_unchecked">Omarkerat</string>
@@ -2378,7 +2378,7 @@
     <string name="settings_advanced_subtitle">Prestanda, navigering, cache och diagnostik</string>
     <string name="experience_mode_essential">Grundläge</string>
     <string name="experience_mode_advanced">Avancerat läge</string>
-    <string name="experience_mode_choose_title">Välj hur du vill använda Nuvio</string>
+    <string name="experience_mode_choose_title">Välj hur du vill använda Paxton\'s Playground</string>
     <string name="experience_mode_choose_subtitle">Börja enkelt eller lås upp alla anpassningsmöjligheter. Du kan ändra när som helst.</string>
     <string name="experience_mode_essential_card_subtitle">Grundläggande inställningar, tillägg, uppspelningsinställningar, Trakt och kontoinställningar.</string>
     <string name="experience_mode_advanced_card_subtitle">Alla inställningar för layout, katalogordning, samlingar, insticksmoduler och diagnostik.</string>
@@ -2487,8 +2487,8 @@
     <string name="buffer_safe_status">Säkert: Inom den rekommenderade gränsen för din enhet.</string>
     <string name="buffer_unsafe_warning">Varning: Värdet överskrider den rekommenderade gränsen (%1$d MB) för din enhet (%2$s). Det kan få appen att krascha.</string>
     <string name="buffer_auto_limit_active">Automatiskt anpassad säker gräns: %d MB</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvios fokusrullning</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Använd Nuvios egen rullningsanimering och placering när fokus flyttas i appen.</string>
+    <string name="advanced_nuvio_focus_scroll">Paxton\'s Playgrounds fokusrullning</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Använd Paxton\'s Playgrounds egen rullningsanimering och placering när fokus flyttas i appen.</string>
     <string name="advanced_rgb565">Bildavkodning med RGB565</string>
     <string name="advanced_rgb565_subtitle">Använd 16-bitars färg för de ogenomskinliga bilder som stöder det. Det sparar minne. Appen startar om när du ändrar inställningen.</string>
     <string name="advanced_hardware_bitmaps">Hårdvaruavkodning av bilder</string>
@@ -2528,7 +2528,7 @@
     <string name="profile_pin_overlay_set_support">PIN-koden krävs för att öppna den här profilen.</string>
     <string name="profile_pin_overlay_confirm_support">Ange samma 4 siffror igen för att slutföra.</string>
     <string name="profile_pin_overlay_mismatch">PIN-koderna stämde inte överens. Ange en ny PIN-kod.</string>
-    <string name="profile_pin_overlay_forgot_hint">Glömt PIN-koden? Återställ den via ditt konto på Nuvios webbplats.</string>
+    <string name="profile_pin_overlay_forgot_hint">Glömt PIN-koden? Återställ den via ditt konto på Paxton\'s Playgrounds webbplats.</string>
     <string name="profile_pin_overlay_back_hint">Tryck på Tillbaka för att avbryta</string>
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Ställ in tillägg</string>
@@ -2564,7 +2564,7 @@
     <string name="playback_player_auto_desc">ExoPlayer för filmer och serier · MPV för anime</string>
 
     <!-- App name -->
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Paxton\'s Playground</string>
     <string name="tv_channel_continue_watching">Fortsätt titta</string>
 
     <!-- WebConfigServers -->
@@ -2710,7 +2710,7 @@
     <string name="appearance_settings_style">Inställningarnas utseende</string>
     <string name="appearance_settings_style_subtitle">Välj hur inställningarna ska visas</string>
     <string name="appearance_launcher_artwork">Appens ikon och banner</string>
-    <string name="appearance_launcher_artwork_subtitle">Välj hur Nuvio ska visas på TV:ns startskärm</string>
+    <string name="appearance_launcher_artwork_subtitle">Välj hur Paxton\'s Playground ska visas på TV:ns startskärm</string>
     <string name="ambient_mode_title">Viloläge med bilder</string>
     <string name="ambient_mode_subtitle">Visa bilder från dina kataloger när TV:n inte används</string>
     <string name="ambient_mode_enabled_subtitle">Visa bakgrundsbilder i helskärm när fjärrkontrollen inte har använts på ett tag</string>
@@ -2730,7 +2730,7 @@
     <string name="appearance_app_icon_picker_title">Välj appikon och banner</string>
     <string name="appearance_app_icon_picker_subtitle">Varje stil har en kvadratisk ikon och en matchande TV-banner</string>
     <string name="appearance_app_icon_confirmation_title">Vill du byta appikon?</string>
-    <string name="appearance_app_icon_confirmation_message">Om du byter till %1$s stängs Nuvio. Du kan behöva starta om enheten för att den nya TV-bannern ska visas. Välj OK för att fortsätta.</string>
+    <string name="appearance_app_icon_confirmation_message">Om du byter till %1$s stängs Paxton\'s Playground. Du kan behöva starta om enheten för att den nya TV-bannern ska visas. Välj OK för att fortsätta.</string>
     <string name="appearance_app_icon_change_failed">Det gick inte att ändra ikonen och bannern. Försök igen.</string>
     <string name="appearance_app_icon_original">Original</string>
     <string name="appearance_app_icon_arctic_blue">Isblå</string>
@@ -2774,7 +2774,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Stäng först av automatiskt byte av uppspelningsmotor vid startfel.</string>
     <string name="player_error_source_startup_timeout">Källan startade inte inom %1$d sekunder.</string>
     <string name="playback_release_decoder_on_background">Frigör avkodaren i bakgrunden</string>
-    <string name="playback_release_decoder_on_background_sub">Frigör videoavkodaren när Nuvio hamnar i bakgrunden. Aktivera detta om ett avkodningsfel stoppar uppspelningen när du återvänder till appen. Spelaren läses in på nytt när du kommer tillbaka, även efter att skärmsläckaren har varit igång.</string>
+    <string name="playback_release_decoder_on_background_sub">Frigör videoavkodaren när Paxton\'s Playground hamnar i bakgrunden. Aktivera detta om ett avkodningsfel stoppar uppspelningen när du återvänder till appen. Spelaren läses in på nytt när du kommer tillbaka, även efter att skärmsläckaren har varit igång.</string>
     <string name="playback_external_forward_subtitles">Skicka undertexter till extern spelare</string>
     <string name="playback_external_forward_subtitles_sub">Hämta undertexter på ditt föredragna språk från tilläggen och skicka dem till den externa spelaren.</string>
     <string name="playback_external_send_skip_segments">Skicka tidskoder för intro och avslutning</string>
@@ -2787,8 +2787,8 @@
     <string name="playback_afr_capability_disable_button">Inaktivera AFR</string>
     <string name="playback_afr_capability_disable_resolution_button">Inaktivera upplösningsmatchning</string>
     <string name="playback_afr_capability_disable_both_button">Inaktivera båda</string>
-    <string name="playback_engine_exoplayer_desc">Bästa kompatibilitet med nuvarande Nuvio-funktioner.</string>
-    <string name="playback_engine_mvplayer_desc">Använder libmpv med Nuvios OSD-kontroller. Experimentellt.</string>
+    <string name="playback_engine_exoplayer_desc">Bästa kompatibilitet med nuvarande Paxton\'s Playground-funktioner.</string>
+    <string name="playback_engine_mvplayer_desc">Använder libmpv med Paxton\'s Playgrounds OSD-kontroller. Experimentellt.</string>
     <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Helsvarta kanter</string>
     <string name="playback_true_black_letterbox_sub">Låt fälten runt bilden vara omålade så att svärtan bevaras i HDR. Låt inställningen vara avstängd om en ljus linje syns i fälten.</string>
@@ -2830,13 +2830,13 @@
     <string name="qr_login_success">Inloggning lyckades</string>
     <string name="qr_login_exchange_failed">Kunde inte slutföra QR-inloggning</string>
     <string name="trakt_library_source_title">Bibliotekskälla</string>
-    <string name="trakt_library_source_subtitle">Välj vilken källa Nuvio ska läsa ditt bibliotek från.</string>
+    <string name="trakt_library_source_subtitle">Välj vilken källa Paxton\'s Playground ska läsa ditt bibliotek från.</string>
     <string name="trakt_library_source_dialog_title">Bibliotekskälla</string>
     <string name="trakt_library_source_dialog_subtitle">Välj var du vill spara och hantera dina biblioteksobjekt</string>
     <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio-bibliotek</string>
+    <string name="trakt_library_source_nuvio">Paxton\'s Playground-bibliotek</string>
     <string name="trakt_library_source_trakt_selected">Trakt-bibliotek valt</string>
-    <string name="trakt_library_source_nuvio_selected">Nuvio-bibliotek valt</string>
+    <string name="trakt_library_source_nuvio_selected">Paxton\'s Playground-bibliotek valt</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_header">Redigera profil</string>
@@ -2847,7 +2847,7 @@
 
     <!-- StreamScreen / P2P -->
     <string name="p2p_consent_title">P2P-streaming</string>
-    <string name="p2p_consent_body">Den här strömmen använder P2P-teknik (peer-to-peer). När du aktiverar P2P bekräftar och godkänner du följande:\n\n• Din IP-adress blir synlig för andra noder i nätverket.\n• Du ansvarar själv för vilket innehåll du tar del av.\n• Du bekräftar att du har rätt att strömma innehållet enligt den lagstiftning som gäller där du befinner dig.\n• Nuvio varken lagrar, distribuerar eller kontrollerar något P2P-innehåll.\n• Nuvio tar inget ansvar för eventuella rättsliga följder av din användning av P2P-strömning.\n\nDu använder funktionen helt på egen risk. Du kan stänga av P2P när som helst i inställningarna.</string>
+    <string name="p2p_consent_body">Den här strömmen använder P2P-teknik (peer-to-peer). När du aktiverar P2P bekräftar och godkänner du följande:\n\n• Din IP-adress blir synlig för andra noder i nätverket.\n• Du ansvarar själv för vilket innehåll du tar del av.\n• Du bekräftar att du har rätt att strömma innehållet enligt den lagstiftning som gäller där du befinner dig.\n• Paxton\'s Playground varken lagrar, distribuerar eller kontrollerar något P2P-innehåll.\n• Paxton\'s Playground tar inget ansvar för eventuella rättsliga följder av din användning av P2P-strömning.\n\nDu använder funktionen helt på egen risk. Du kan stänga av P2P när som helst i inställningarna.</string>
     <string name="p2p_consent_enable">Aktivera P2P</string>
     <string name="p2p_consent_cancel">Avbryt</string>
     <string name="settings_p2p_title">P2P-streaming</string>
@@ -3123,7 +3123,7 @@
     <string name="cd_trailer_controls">Trailerkontroller</string>
     <string name="cd_seek_bar">Spolningsreglage</string>
     <string name="cd_unlink">Avlänka</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Paxton\'s Playground</string>
     <string name="cd_trakt_logo">Trakt-logotyp</string>
     <string name="cd_trakt_qr">QR-kod för aktivering av Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -3135,7 +3135,7 @@
     <string name="cd_expand">Expandera %1$s</string>
     <string name="cd_collapse">Fäll ihop %1$s</string>
     <string name="cd_qr_login">QR-kod för inloggning</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">Paxton\'s Playground</string>
 
     <!-- Debug -->
     <string name="debug_signin_success">Inloggad</string>
@@ -3290,7 +3290,7 @@
     <string name="collections_editor_tmdb_list_helper">Exempel: https://www.themoviedb.org/list/8504994 eller 8504994.</string>
     <string name="collections_editor_tmdb_person_id">Personens id</string>
     <string name="collections_editor_tmdb_person_helper">Exempel: https://www.themoviedb.org/person/31-tom-hanks eller 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Visas som namn på raden eller fliken. Om fältet är tomt skapar Nuvio ett namn utifrån källan.</string>
+    <string name="collections_editor_tmdb_title_helper">Visas som namn på raden eller fliken. Om fältet är tomt skapar Paxton\'s Playground ett namn utifrån källan.</string>
     <string name="collections_editor_tmdb_quick_genres">Snabbval för genrer</string>
     <string name="collections_editor_tmdb_quick_languages">Snabbval för språk</string>
     <string name="collections_editor_tmdb_quick_countries">Snabbval för länder</string>
@@ -3469,7 +3469,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Utan CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Utan REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Använd NuvioTV:s inbyggda spelare</string>
+    <string name="playback_player_internal_desc">Använd Paxton\'s Playground:s inbyggda spelare</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">Fullständiga källor: %1$d · Noder: %2$d</string>
     <string name="player_torrent_buffered_status">%1$s buffrat · %2$s · %3$s</string>
@@ -3569,9 +3569,9 @@
     <string name="simkl_visit">Besök Simkl</string>
     <string name="simkl_sync_info_action">Så fungerar synkroniseringen</string>
     <string name="simkl_sync_info_title">Så fungerar synkroniseringen med Simkl</string>
-    <string name="simkl_sync_info_description">Nuvio söker automatiskt efter ändringar hos Simkl med minst %1$d minuters mellanrum. Det kan ta så lång tid innan ändringar som du gör i en annan app eller på Simkls webbplats visas här.</string>
-    <string name="simkl_sync_info_activity">Vid varje uppdatering kontrollerar Nuvio först om Simkl har några ändringar och hämtar sedan bara dessa. Det följer Simkls API-regler, minskar datatrafiken och hjälper till att hålla tjänsten stabil.</string>
-    <string name="simkl_sync_info_manual">Ändringar du gör i Nuvio skickas direkt till Simkl. Välj Synkronisera nu om du vill söka efter ändringar hos Simkl tidigare.</string>
+    <string name="simkl_sync_info_description">Paxton\'s Playground söker automatiskt efter ändringar hos Simkl med minst %1$d minuters mellanrum. Det kan ta så lång tid innan ändringar som du gör i en annan app eller på Simkls webbplats visas här.</string>
+    <string name="simkl_sync_info_activity">Vid varje uppdatering kontrollerar Paxton\'s Playground först om Simkl har några ändringar och hämtar sedan bara dessa. Det följer Simkls API-regler, minskar datatrafiken och hjälper till att hålla tjänsten stabil.</string>
+    <string name="simkl_sync_info_manual">Ändringar du gör i Paxton\'s Playground skickas direkt till Simkl. Välj Synkronisera nu om du vill söka efter ändringar hos Simkl tidigare.</string>
     <string name="simkl_sync_info_library_statuses">Serier på Simkls listor On Hold (pausade) eller Dropped (avbrutna) döljs från Fortsätt titta så länge de finns kvar på någon av listorna.</string>
     <string name="simkl_sync_info_docs">Läs guiden om synkronisering med Simkl</string>
     <string name="error_open_browser_failed">Det gick inte att öppna webbläsaren</string>
@@ -3677,7 +3677,7 @@
     <string name="party_start_title">Titta tillsammans</string>
     <string name="party_start_description">Bjud in dina vänner. Alla tittar samtidigt med varsin uppspelningskälla.</string>
     <string name="party_start_action">Starta en visningsgrupp</string>
-    <string name="party_sign_in_required">Logga in på ditt Nuvio-konto för att använda visningsgrupper.</string>
+    <string name="party_sign_in_required">Logga in på ditt Paxton\'s Playground-konto för att använda visningsgrupper.</string>
     <string name="party_unavailable">Visningsgrupper är inte tillgängliga just nu.</string>
     <string name="party_experimental">Visningsgrupper är en experimentell funktion och fungerar kanske inte som väntat.</string>
     <string name="party_code_label">Gruppkod</string>
@@ -3752,7 +3752,7 @@
     <string name="party_share_unavailable">Den här strömmen kan inte delas.</string>
     <string name="party_shared_by">Delad av %1$s</string>
     <string name="party_invite_scan">Skanna med telefonen för att ansluta</string>
-    <string name="party_invite_share">Du kan också dela koden. Dina vänner kan ange den under Visningsgrupp i valfri Nuvio-app.</string>
+    <string name="party_invite_share">Du kan också dela koden. Dina vänner kan ange den under Visningsgrupp i valfri Paxton\'s Playground-app.</string>
     <string name="party_invite_qr">QR-kod för inbjudan till visningsgruppen</string>
     <string name="servers_sign_in_subtitle">Ange serveradressen och det konto på %1$s som du vill använda. Lösenordet används bara för inloggningen.</string>
     <string name="servers_address">Serveradress</string>
@@ -4073,7 +4073,7 @@
     <string name="usenet_ranking_unmatched">Ingen namngiven kvalitetsnivå</string>
     <string name="usenet_ranking_score">Poäng</string>
     <string name="usenet_ranking_import_export">Importera eller exportera profil</string>
-    <string name="usenet_ranking_import_hint">Dela Nuvio-profiler utan leverantörslösenord eller nycklar till indexeringstjänster. Vid import läses profilen in som ett utkast. Granska den och välj Spara för att använda den.</string>
+    <string name="usenet_ranking_import_hint">Dela Paxton\'s Playground-profiler utan leverantörslösenord eller nycklar till indexeringstjänster. Vid import läses profilen in som ett utkast. Granska den och välj Spara för att använda den.</string>
     <string name="usenet_ranking_export">Exportera</string>
     <string name="usenet_ranking_import">Importera</string>
     <string name="usenet_ranking_imported">Profilen har importerats som utkast. Förhandsvisa den eller välj Spara för att använda den.</string>
@@ -4130,7 +4130,7 @@
     <string name="usenet_sources_title">Inbyggda Usenet-källor</string>
     <string name="usenet_builtin_enabled">Sök med inbyggda indexeringstjänster</string>
     <string name="usenet_builtin_description">Hitta NZB-filer och spela upp innehållet direkt via dina leverantörer. Inloggningsuppgifterna sparas i den här profilen på enheten.</string>
-    <string name="usenet_notice_body">Nuvio ansluter direkt från den här enheten till dina indexeringstjänster och Usenet-leverantörer med dina egna konton. Ingen trafik går via Nuvio eller någon delad server.\n\n• Indexeringstjänsterna och leverantörerna ser enhetens IP-adress, precis som när du använder andra appar hemma.\n• API-nycklar och inloggningsuppgifter sparas lokalt i den här profilen.\n• Varje sökning gör API-anrop till alla aktiverade indexeringstjänster. Ge tjänster med låga gränser en lägre prioritet och aktivera Använd lägre prioritet endast som reserv.\n• Varje indexeringstjänst och leverantör har egna regler och gränser som fortfarande gäller.</string>
+    <string name="usenet_notice_body">Paxton\'s Playground ansluter direkt från den här enheten till dina indexeringstjänster och Usenet-leverantörer med dina egna konton. Ingen trafik går via Paxton\'s Playground eller någon delad server.\n\n• Indexeringstjänsterna och leverantörerna ser enhetens IP-adress, precis som när du använder andra appar hemma.\n• API-nycklar och inloggningsuppgifter sparas lokalt i den här profilen.\n• Varje sökning gör API-anrop till alla aktiverade indexeringstjänster. Ge tjänster med låga gränser en lägre prioritet och aktivera Använd lägre prioritet endast som reserv.\n• Varje indexeringstjänst och leverantör har egna regler och gränser som fortfarande gäller.</string>
     <string name="usenet_notice_turn_on">Aktivera</string>
     <string name="usenet_add_provider">Lägg till NNTP-leverantör</string>
     <string name="usenet_add_indexer">Lägg till Newznab-indexeringstjänst</string>
@@ -4260,9 +4260,9 @@
     <string name="usenet_sources_save_error">Det gick inte att läsa in eller spara Usenet-källorna. Kontrollera enhetens lagringsutrymme och försök igen.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent vid sökning och API-anrop</string>
-    <string name="usenet_search_user_agent_description">Hur Nuvio identifierar sig vid sökningar hos indexeringstjänster, kontroll av tjänsternas funktioner och anslutningstester. Ändra bara om en indexeringstjänst ber dig.</string>
+    <string name="usenet_search_user_agent_description">Hur Paxton\'s Playground identifierar sig vid sökningar hos indexeringstjänster, kontroll av tjänsternas funktioner och anslutningstester. Ändra bara om en indexeringstjänst ber dig.</string>
     <string name="usenet_download_user_agent">User-Agent vid NZB-hämtningar</string>
-    <string name="usenet_download_user_agent_description">Hur Nuvio identifierar sig när NZB-filer hämtas. Tilläggets eget User-Agent-värde har företräde. Ändra bara om en indexeringstjänst ber dig.</string>
+    <string name="usenet_download_user_agent_description">Hur Paxton\'s Playground identifierar sig när NZB-filer hämtas. Tilläggets eget User-Agent-värde har företräde. Ändra bara om en indexeringstjänst ber dig.</string>
     <string name="usenet_user_agent_default">%1$s (standard)</string>
     <string name="usenet_user_agent_invalid">Använd oformaterad text på en enda rad med högst 256 tecken.</string>
     <string name="usenet_user_agent_reset">Återställ till standardvärde</string>

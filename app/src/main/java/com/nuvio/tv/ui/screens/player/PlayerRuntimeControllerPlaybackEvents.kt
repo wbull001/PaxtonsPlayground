@@ -992,6 +992,9 @@ internal fun PlayerRuntimeController.currentWatchProgress(
  * @param naturalEnd the playback reached its end, which finishes it whatever bar the progress source
  * counts from: the trackers are told 100 there too.
  */
+/** Paxton's Playground: leaving a movie this close to its end counts as finishing it. */
+private const val PP_MOVIE_FINISH_WINDOW_MS = 10L * 60L * 1000L
+
 internal fun PlayerRuntimeController.saveWatchProgressInternal(
     position: Long,
     duration: Long,
@@ -1011,13 +1014,25 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
 
     val fallbackPercent = if (duration <= 0L) 5f else null
 
-    val progress = currentWatchProgress(parentContentId, parentContentType, position, duration, System.currentTimeMillis())
-        .copy(progressPercent = fallbackPercent)
+    // Paxton's Playground: leaving a movie (not an episode) in its last 10 minutes counts as
+    // finishing it, so stopping before the credits still marks it watched and asks for a rating.
+    val ppFinishOnExit = ppExitingPlayer &&
+        duration > 0L &&
+        duration - position <= PP_MOVIE_FINISH_WINDOW_MS &&
+        currentSeason == null && currentEpisode == null &&
+        com.nuvio.tv.data.local.PersonalCollectionsStore.isMovie(parentContentType)
+    val progress = currentWatchProgress(
+        parentContentId,
+        parentContentType,
+        if (ppFinishOnExit) duration else position,
+        duration,
+        System.currentTimeMillis()
+    ).copy(progressPercent = fallbackPercent)
     // Past the app's own bar, a progress source that counts a watch only from a higher point decides
     // whether this stop finished the item: below its bar the source keeps a pause, and marking the
     // item watched here would show it watched next to the position the source offers to resume.
     // The marker is read now, on the player's thread.
-    val asksSourceBar = !naturalEnd && progress.progressPercentage >= WatchProgress.COMPLETED_THRESHOLD
+    val asksSourceBar = !naturalEnd && !ppFinishOnExit && progress.progressPercentage >= WatchProgress.COMPLETED_THRESHOLD
     val contentEndPercent = if (asksSourceBar) currentContentEndPercent() else null
 
     scope.launch(kotlinx.coroutines.NonCancellable) {
@@ -1044,6 +1059,17 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
                         normalizedProgress,
                         profileId = profileId,
                         broadcastTrackingHistory = false
+                    )
+                    // Paxton's Playground: watched, so take it off the Watchlist.
+                    com.nuvio.tv.data.local.FinishedMovies.report(normalizedProgress, profileId)
+                }
+                // Paxton's Playground: ask for a rating only when the movie played to its end or
+                // the viewer left it in its last 10 minutes (shown once the player closes).
+                if (ppFinishOnExit || naturalEnd) {
+                    com.nuvio.tv.data.local.FinishedMovies.report(
+                        normalizedProgress,
+                        profileId,
+                        fromPlayer = true
                     )
                 }
                 runCatching { tvRecommendationManager.onProgressRemoved(normalizedProgress.contentId) }

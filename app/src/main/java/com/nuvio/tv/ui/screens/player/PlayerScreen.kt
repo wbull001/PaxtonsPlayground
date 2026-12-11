@@ -4210,8 +4210,10 @@ private fun ErrorOverlay(
                 color = Color.White
             )
 
+            // Paxton's Playground: a plain explanation instead of the technical error text.
+            val ppExplanation = remember(message) { PlayerErrorExplainer.explain(message) }
             Text(
-                text = message,
+                text = ppExplanation?.let { stringResource(it.textRes) } ?: message,
                 style = MaterialTheme.typography.bodyLarge,
                 color = Color.White.copy(alpha = 0.7f),
                 textAlign = TextAlign.Center,
@@ -4219,6 +4221,14 @@ private fun ErrorOverlay(
                     .padding(horizontal = NuvioTheme.spacing.xxl)
                     .semantics { liveRegion = LiveRegionMode.Polite }
             )
+            ppExplanation?.code?.let { code ->
+                Text(
+                    text = stringResource(R.string.pp_err_code, code),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.4f),
+                    textAlign = TextAlign.Center
+                )
+            }
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 

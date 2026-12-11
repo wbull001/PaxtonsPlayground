@@ -1,6 +1,8 @@
 package com.nuvio.tv.core.tracking
 
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.data.local.PersonalCollectionsStore
+import com.nuvio.tv.data.local.SavedTitle
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -31,10 +33,12 @@ interface TrackingRatingProvider {
 
 data class TrackingRatingState(
     val provider: TrackingProviderId? = null,
-    val rating: Double? = null
+    val rating: Double? = null,
+    /** True when no tracking service is connected and the rating is kept on this TV for the profile. */
+    val local: Boolean = false
 ) {
     val isAvailable: Boolean
-        get() = provider != null
+        get() = provider != null || local
 }
 
 @Singleton
@@ -42,7 +46,8 @@ class TrackingRatings @Inject constructor(
     providers: Set<@JvmSuppressWildcards TrackingRatingProvider>,
     private val trackingProviders: TrackingProviderRegistry,
     private val settings: TraktSettingsDataStore,
-    private val profiles: ProfileManager
+    private val profiles: ProfileManager,
+    private val personal: PersonalCollectionsStore
 ) {
     private val providersById = providers.associateBy(TrackingRatingProvider::providerId)
     private val recent = MutableStateFlow<Map<String, Double?>>(emptyMap())
@@ -51,13 +56,13 @@ class TrackingRatings @Inject constructor(
 
     fun observe(media: TrackingMediaReference): Flow<TrackingRatingState> =
         combine(
-            listOf(source, recent) +
+            listOf(source, recent, personal.ratings) +
                 trackingProviders.providers().map(TrackingProvider::isAuthenticated) +
                 providersById.values.map(TrackingRatingProvider::changes)
         ) { current(media) }.distinctUntilChanged()
 
     fun current(media: TrackingMediaReference): TrackingRatingState {
-        val provider = provider(media) ?: return TrackingRatingState()
+        val provider = provider(media) ?: return localState(media)
         val key = media.ratingKey(provider.providerId)
         val stored = provider.rating(media)
         val overrides = recent.value
@@ -72,7 +77,12 @@ class TrackingRatings @Inject constructor(
 
     suspend fun rate(media: TrackingMediaReference, rating: Int?): Boolean = withContext(NonCancellable) {
         require(rating == null || rating in 1..MAX)
-        val provider = provider(media) ?: return@withContext false
+        val provider = provider(media) ?: run {
+            // No tracking service connected: keep the rating on this TV for the active profile.
+            val localKey = media.localRatingKey() ?: return@withContext false
+            personal.setRating(localKey, rating, media.toSavedTitle())
+            return@withContext true
+        }
         val saved = try {
             provider.rate(profiles.activeProfileId.value, media, rating).isComplete
         } catch (error: CancellationException) {
@@ -97,6 +107,33 @@ class TrackingRatings @Inject constructor(
         val source = source.value ?: return null
         if (!trackingProviders.isAuthenticated(source)) return null
         return providersById[source]?.takeIf { it.supports(media) }
+    }
+
+    private fun localState(media: TrackingMediaReference): TrackingRatingState {
+        val key = media.localRatingKey() ?: return TrackingRatingState()
+        return TrackingRatingState(
+            provider = null,
+            rating = personal.ratings.value[key]?.toDouble(),
+            local = true
+        )
+    }
+
+    private fun TrackingMediaReference.toSavedTitle(): SavedTitle? {
+        val reference = catalog ?: return null
+        return SavedTitle(
+            id = reference.contentId,
+            type = reference.contentType,
+            name = title.orEmpty(),
+            poster = posterUrl
+        )
+    }
+
+    /** Local ratings cover whole movies and shows, keyed like saved favorites and watchlist titles. */
+    private fun TrackingMediaReference.localRatingKey(): String? {
+        if (episode != null) return null
+        val reference = catalog ?: return null
+        if (reference.contentId.isBlank() || reference.contentType.isBlank()) return null
+        return PersonalCollectionsStore.keyOf(reference.contentType, reference.contentId)
     }
 
     private fun TrackingMediaReference.ratingKey(provider: TrackingProviderId): String = buildString {

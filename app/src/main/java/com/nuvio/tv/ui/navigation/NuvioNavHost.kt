@@ -62,6 +62,8 @@ import com.nuvio.tv.ui.screens.settings.LicensesAttributionsScreen
 import com.nuvio.tv.ui.screens.settings.PlaybackSettingsScreen
 import com.nuvio.tv.ui.screens.settings.SettingsScreen
 import com.nuvio.tv.ui.screens.settings.SupportersContributorsScreen
+import com.nuvio.tv.data.local.PersonalCollection
+import com.nuvio.tv.ui.screens.collections.PersonalCollectionScreen
 import com.nuvio.tv.ui.screens.settings.ThemeSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TrackingSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TmdbSettingsScreen
@@ -1325,6 +1327,24 @@ private fun PlaybackNavHost(
                             returnFocusAllowSeasonAdvance = false
                         )
                     )
+                }
+            )
+        }
+
+        rootComposable(Screen.Favorites.route) {
+            PersonalCollectionScreen(
+                collection = PersonalCollection.FAVORITES,
+                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
+                    navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
+                }
+            )
+        }
+
+        rootComposable(Screen.Watchlist.route) {
+            PersonalCollectionScreen(
+                collection = PersonalCollection.WATCHLIST,
+                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
+                    navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
                 }
             )
         }

@@ -415,6 +415,27 @@ class AuthManager @Inject constructor(
     ): Result<DeviceLoginStartResult> {
         val startedAtMs = SystemClock.elapsedRealtime()
         val trace = qrTrace(traceId)
+        // Paxton's Playground: the self-hosted dashboard only serves /tv-login, so when no
+        // device-login page is configured, go straight to the classic TV sign-in flow.
+        if (redirectBaseUrl.isBlank()) {
+            Log.d(TAG, "$trace startDeviceLoginSession skipped (no device-login page); using classic TV login")
+            return startTvLoginSession(
+                deviceNonce = deviceNonce,
+                deviceName = deviceName,
+                redirectBaseUrl = legacyRedirectBaseUrl,
+                traceId = traceId
+            ).map { legacy ->
+                DeviceLoginStartResult(
+                    deviceCode = legacy.code,
+                    userCode = legacy.code,
+                    verificationUri = legacyRedirectBaseUrl,
+                    verificationUriComplete = legacy.webUrl,
+                    expiresAt = legacy.expiresAt,
+                    pollIntervalSeconds = legacy.pollIntervalSeconds,
+                    legacy = true
+                )
+            }
+        }
         return try {
             val params = buildJsonObject {
                 put("p_device_nonce", deviceNonce)

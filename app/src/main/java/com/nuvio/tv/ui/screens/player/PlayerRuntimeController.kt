@@ -529,6 +529,8 @@ class PlayerRuntimeController(
     internal var lastSavedPosition: Long = 0L
     internal val saveThresholdMs = 5000L
     internal var hasMarkedCurrentEpisodeCompleted: Boolean = false
+    /** Paxton's Playground: true once the viewer is leaving the player for good. */
+    internal var ppExitingPlayer: Boolean = false
     internal var lastKnownDuration: Long = 0L
 
     internal var playbackStartedForParentalGuide = false
@@ -908,6 +910,8 @@ class PlayerRuntimeController(
     }
 
     fun onCleared() {
+        // Paxton's Playground: the save made while releasing below is the exit save.
+        ppExitingPlayer = true
         playerSession.close()
         stopServerPlayback()
         cancelStreamFallback()

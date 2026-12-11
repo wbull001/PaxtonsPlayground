@@ -81,6 +81,13 @@ import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.WatchLater
+import androidx.compose.runtime.collectAsState
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.nuvio.tv.data.local.PersonalCollection
+import com.nuvio.tv.ui.screens.collections.PersonalCollectionsViewModel
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Stop
@@ -290,6 +297,11 @@ fun HeroContentSection(
                             contentDescription = if (isInLibrary) stringResource(R.string.hero_remove_from_library) else stringResource(R.string.hero_add_to_library),
                             onClick = onToggleLibrary,
                             onLongPress = onLibraryLongPress,
+                            onFocused = onHeroActionFocused
+                        )
+
+                        PersonalCollectionHeroButtons(
+                            meta = meta,
                             onFocused = onHeroActionFocused
                         )
 
@@ -975,5 +987,47 @@ private fun MetaInfoDivider() {
         text = "•",
         style = MaterialTheme.typography.labelLarge,
         color = NuvioTheme.extendedColors.textTertiary
+    )
+}
+
+/** Paxton's Playground: favorite and watchlist toggles for the open movie or show. */
+@Composable
+private fun PersonalCollectionHeroButtons(
+    meta: Meta,
+    onFocused: () -> Unit,
+    viewModel: PersonalCollectionsViewModel = hiltViewModel()
+) {
+    val type = meta.apiType
+    val isFavorite by remember(meta.id, type) {
+        viewModel.contains(PersonalCollection.FAVORITES, type, meta.id)
+    }.collectAsState(initial = false)
+    val isInWatchlist by remember(meta.id, type) {
+        viewModel.contains(PersonalCollection.WATCHLIST, type, meta.id)
+    }.collectAsState(initial = false)
+
+    ActionIconButton(
+        icon = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+        contentDescription = stringResource(
+            if (isFavorite) R.string.pp_remove_from_favorites else R.string.pp_add_to_favorites
+        ),
+        onClick = { viewModel.toggle(PersonalCollection.FAVORITES, meta) },
+        selected = isFavorite,
+        toggleable = true,
+        selectedContainerColor = Color(0xFFD7262E),
+        selectedContentColor = Color.White,
+        onFocused = onFocused
+    )
+
+    ActionIconButton(
+        icon = Icons.Default.WatchLater,
+        contentDescription = stringResource(
+            if (isInWatchlist) R.string.pp_remove_from_watchlist else R.string.pp_add_to_watchlist
+        ),
+        onClick = { viewModel.toggle(PersonalCollection.WATCHLIST, meta) },
+        selected = isInWatchlist,
+        toggleable = true,
+        selectedContainerColor = Color(0xFFFACC15),
+        selectedContentColor = Color.Black,
+        onFocused = onFocused
     )
 }

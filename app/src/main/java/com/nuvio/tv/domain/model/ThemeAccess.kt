@@ -29,7 +29,7 @@ fun resolveAppTheme(
             .filterValues(entitlements::includes)
             .keys
             .firstOrNull()
-            ?: AppTheme.WHITE
+            ?: AppTheme.CRIMSON
     }
     return if (selectedTheme in availableAppThemes(entitlements)) {
         selectedTheme

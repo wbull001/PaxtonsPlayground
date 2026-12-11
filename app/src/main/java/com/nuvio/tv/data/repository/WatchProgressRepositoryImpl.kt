@@ -870,6 +870,8 @@ class WatchProgressRepositoryImpl @Inject constructor(
         if (progress.isCompleted()) {
             val watchedItem = progress.toWatchedItem()
             watchedItemsPreferences.markAsWatched(watchedItem, profileId = profileId)
+            // Paxton's Playground: off the Watchlist, and offer to rate it.
+            com.nuvio.tv.data.local.FinishedMovies.report(progress, profileId)
             if (syncRemote) {
                 mutationStore.queueWatchedUpserts(listOf(watchedItem), profileId)
             }

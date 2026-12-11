@@ -490,7 +490,7 @@ fun ClassicHomeContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(backgroundColor)
+            .background(com.nuvio.tv.ui.components.screenBackground())
     ) {
     if (heroVisible) {
         activeHeroItem?.let { item ->

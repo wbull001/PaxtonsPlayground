@@ -339,7 +339,7 @@ data class PlayerSettings(
     val assSubtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(size = SubtitleStyleSettings.ASS_SIZE_DEFAULT),
     val bufferSettings: BufferSettings = BufferSettings(),
     // Audio settings
-    val decoderPriority: Int = 1, // EXTENSION_RENDERER_MODE_ON (0=off, 1=on, 2=prefer)
+    val decoderPriority: Int = 2, // Paxton's Playground: prefer app (FFmpeg) audio decoders by default (0=off, 1=on, 2=prefer)
     val downmixEnabled: Boolean = false,
     val audioOutputChannels: AudioOutputChannels = AudioOutputChannels.default,
     val maintainOriginalAudioOnDownmix: Boolean = true,
@@ -1095,7 +1095,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     try { LibassRenderScale.valueOf(it) } catch (e: Exception) { LibassRenderScale.FULL }
                 } ?: LibassRenderScale.FULL,
                 libassRenderMode = LibassRenderMode.fromStoredString(prefs[libassRenderModeKey]),
-                decoderPriority = prefs[decoderPriorityKey] ?: 1,
+                decoderPriority = prefs[decoderPriorityKey] ?: 2,
                 downmixEnabled =
                     prefs[downmixEnabledKey]
                         ?: (
