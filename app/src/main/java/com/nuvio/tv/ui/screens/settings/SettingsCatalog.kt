@@ -29,7 +29,10 @@ internal fun visibleSettingsCategories(
     isEssentialMode: Boolean,
     isDebugBuild: Boolean,
     isWatchPartyAvailable: Boolean = false
-): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
+): List<SettingsCategory> = if (!isPrimaryProfile) {
+    // Paxton's Playground: family profiles get one short page; everything else follows the main profile.
+    listOf(SettingsCategory.PLAYBACK)
+} else SettingsCategory.entries.filter { category ->
     when (category) {
         SettingsCategory.ACCOUNT,
         SettingsCategory.PROFILES -> isPrimaryProfile

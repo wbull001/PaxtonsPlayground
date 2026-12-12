@@ -27,6 +27,9 @@ fun FinishedMoviePromptHost(viewModel: PersonalCollectionsViewModel = hiltViewMo
 
     LaunchedEffect(Unit) {
         FinishedMovies.events.collect { event ->
+            viewModel.recordFinished(event)
+            // Episodes only go to the activity log: no Watchlist change, no rating question.
+            if (event.isEpisode) return@collect
             viewModel.onMovieFinished(event)
             // Only ask about movies the player just finished, not ones a sync marked watched.
             if (event.fromPlayer && viewModel.shouldAskForRating(event)) {

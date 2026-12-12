@@ -2020,7 +2020,7 @@
     <string name="player_switch_to_mpv">Switch to MPV Player</string>
     <string name="player_play_without_audio">Play anyway without audio</string>
     <string name="player_audio_unavailable_hint">The audio track of this stream cannot be decrypted because its DRM key is missing. You can still watch the video without audio.</string>
-    <string name="player_report_issue">Report Issue</string>
+    <string name="player_report_issue">Report a problem</string>
     <string name="player_report_issue_sending">Sending playback report...</string>
     <string name="player_report_issue_sending_button">Sending...</string>
     <string name="player_report_issue_sent">Report sent: %1$s</string>
@@ -3674,4 +3674,64 @@
     <string name="pp_err_loading">There was a problem loading the stream. Try again, or pick a different source.</string>
     <string name="pp_err_no_media">This source didn\'t contain any video to play. Try a different source.</string>
     <string name="pp_err_generic">Something went wrong playing this video. Try a different source.</string>
+    <string name="pp_my_settings_title">My Settings</string>
+    <string name="pp_my_settings_subtitle">Everything else is set up for you.</string>
+    <string name="pp_group_home">Home screen</string>
+    <string name="pp_banner_trailers">Play trailers on the banner</string>
+    <string name="pp_banner_trailers_sub">When you stop on a title, the big banner at the top plays its trailer.</string>
+    <string name="pp_banner_delay">Wait before the trailer plays</string>
+    <string name="pp_banner_delay_sub">Select to change.</string>
+    <string name="pp_seconds_value">%1$s seconds</string>
+    <string name="pp_group_watching">Watching</string>
+    <string name="pp_auto_skip">Skip intros and recaps</string>
+    <string name="pp_auto_skip_sub">Recaps are only skipped if you watched the show in the last day.</string>
+    <string name="pp_ask_to_rate">Ask me to rate movies</string>
+    <string name="pp_ask_to_rate_sub">After you finish a movie.</string>
+    <string name="pp_subtitle_size">Subtitle size</string>
+    <string name="pp_size_small">Small</string>
+    <string name="pp_size_medium">Medium</string>
+    <string name="pp_size_large">Large</string>
+    <string name="pp_size_xlarge">Extra large</string>
+    <string name="pp_group_this_tv">This TV</string>
+    <string name="pp_remember_profile">Open my profile automatically</string>
+    <string name="pp_remember_profile_sub">Skips the “Who\'s watching?” screen on this TV.</string>
+    <string name="pp_your_ratings">Your ratings</string>
+    <string name="pp_family_favorites">%1$s\'s favorites</string>
+    <string name="pp_family_activity">What the family is watching</string>
+    <string name="pp_activity_finished">Finished</string>
+    <string name="pp_activity_watching">Watching</string>
+    <!-- Paxton's Playground: credits scenes and trailers posing as movies -->
+    <string name="pp_credits_scene_title">Don\'t leave yet</string>
+    <string name="pp_credits_scene_after">There\'s a scene after the credits.</string>
+    <string name="pp_credits_scene_during">There\'s a scene during the credits.</string>
+    <string name="pp_not_available_title">Not available yet</string>
+    <string name="pp_only_trailer_title">This source is only a clip</string>
+    <string name="pp_not_available_body">This file is only %1$d min long, but the movie runs %2$d min. It\'s probably a trailer, not the movie.</string>
+    <string name="pp_coming_digital">Coming to digital %1$s</string>
+    <string name="pp_not_streaming_yet">Not streaming yet</string>
+    <string name="pp_streams_available_on">Streams for this will be available on %1$s.</string>
+    <string name="pp_streams_in_theaters">In theaters since %1$s. Streams will be available once it comes out on digital (no date announced yet).</string>
+    <string name="pp_streams_not_released">Not released yet. In theaters %1$s. Streams will be available once it comes out on digital.</string>
+    <string name="pp_out_try_other_source">The movie is out. Try another source.</string>
+    <string name="pp_release_unknown">No digital release date yet.</string>
+    <string name="pp_try_another_source">Try another source</string>
+    <string name="pp_go_back">Go back</string>
+    <string name="pp_report_failed">Couldn\'t send the report. Check the internet and try again.</string>
+    <!-- Paxton's Playground: What's New -->
+    <string name="pp_whats_new_title">What\'s new in Paxton\'s Playground %1$s</string>
+    <string name="pp_whats_new_ok">OK</string>
+    <string name="pp_whats_new_dont_show">Don\'t show again</string>
+    <string name="pp_whats_new_scroll_hint">Press down on the remote to see more</string>
+    <string name="pp_whats_new_end_hint">That\'s everything.</string>
+    <string-array name="pp_whats_new_bundled">
+        <item>Settings now follow the main account automatically. Your own short list is under My settings.</item>
+        <item>The banner at the top of Home plays a trailer after a few seconds. Turn it off or change the wait in My settings.</item>
+        <item>A heads-up when a movie has a scene during or after the credits.</item>
+        <item>Resuming backs up 10 seconds so you don\'t miss the last line.</item>
+        <item>Intros skip on their own. Recaps skip only if you watched the show in the last day.</item>
+        <item>If a \"movie\" is really just a trailer, you\'ll see when it actually comes out instead.</item>
+        <item>Report a problem from an error screen and the details get sent so it can be fixed.</item>
+        <item>Favorites now shows what the family is watching, your ratings, and everyone\'s favorites.</item>
+        <item>After a movie, Up Next suggests what the family rated highly.</item>
+    </string-array>
 </resources>

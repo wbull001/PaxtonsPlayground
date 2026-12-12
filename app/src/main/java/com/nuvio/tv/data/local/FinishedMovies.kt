@@ -12,8 +12,16 @@ import java.util.Collections
  */
 object FinishedMovies {
 
-    /** [fromPlayer] is true only when the player itself just finished the movie. */
-    data class Event(val title: SavedTitle, val profileId: Int, val fromPlayer: Boolean = false)
+    /**
+     * [fromPlayer] is true only when the player itself just finished the movie. [isEpisode] marks
+     * an episode of a show; [title] is then the show, and only the activity log uses it.
+     */
+    data class Event(
+        val title: SavedTitle,
+        val profileId: Int,
+        val fromPlayer: Boolean = false,
+        val isEpisode: Boolean = false
+    )
 
     private val _events = MutableSharedFlow<Event>(extraBufferCapacity = 16)
     val events: SharedFlow<Event> = _events.asSharedFlow()
@@ -21,8 +29,8 @@ object FinishedMovies {
     private val reported = Collections.synchronizedSet(HashSet<String>())
 
     fun report(progress: WatchProgress, profileId: Int, fromPlayer: Boolean = false) {
-        if (progress.season != null || progress.episode != null) return
-        if (!PersonalCollectionsStore.isMovie(progress.contentType)) return
+        val isEpisode = progress.season != null || progress.episode != null ||
+            !PersonalCollectionsStore.isMovie(progress.contentType)
         val title = SavedTitle(
             id = progress.contentId,
             type = progress.contentType,
@@ -33,7 +41,7 @@ object FinishedMovies {
         )
         if (title.id.isBlank()) return
         if (reported.add("$profileId|${title.key}|$fromPlayer")) {
-            _events.tryEmit(Event(title, profileId, fromPlayer))
+            _events.tryEmit(Event(title, profileId, fromPlayer, isEpisode))
         }
     }
 }

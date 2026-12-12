@@ -36,8 +36,9 @@ private const val FORCE_RESYNC_MIN_INTERVAL_MS = 30_000L
 private const val FULL_STARTUP_PULL_TTL_MS = 6 * 60 * 60 * 1000L
 private const val FOREGROUND_ACTIVITY_PULL_DELAY_MS = 2_500L
 private const val FOREGROUND_ACTIVITY_PULL_MIN_INTERVAL_MS = 2 * 60_000L
-private const val FOREGROUND_PANEL_PULL_MIN_INTERVAL_MS = 15 * 60_000L
-private const val PERIODIC_SURFACE_PULL_INTERVAL_MS = 15 * 60_000L
+// Paxton's Playground: pick up changes made on the main profile within a minute of opening the app.
+private const val FOREGROUND_PANEL_PULL_MIN_INTERVAL_MS = 60_000L
+private const val PERIODIC_SURFACE_PULL_INTERVAL_MS = 10 * 60_000L
 
 internal data class SurfacePullFreshness(
     val key: String? = null,
@@ -158,6 +159,8 @@ class StartupSyncService @Inject constructor(
             while (true) {
                 delay(PERIODIC_SURFACE_PULL_INTERVAL_MS)
                 scheduleActivityPull(reason = "periodic")
+                // Paxton's Playground: a TV left on also picks up addon and settings changes.
+                scheduleForegroundPanelPull()
             }
         }
     }

@@ -22,6 +22,7 @@ import com.nuvio.tv.data.simkl.SimklRelatedService
 import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.ui.screens.collections.toPreview
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import java.time.LocalDate
@@ -61,7 +62,8 @@ internal class PostPlayRecommendationController(
     private val trailerService: TrailerService,
     private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val trailerPlayerPool: TrailerPlayerPool,
-    private val scope: CoroutineScope
+    private val scope: CoroutineScope,
+    private val personalCollectionsStore: com.nuvio.tv.data.local.PersonalCollectionsStore? = null
 ) {
     private data class PlaybackIdentity(
         val contentType: String?,
@@ -363,7 +365,7 @@ internal class PostPlayRecommendationController(
         recommendationJob = scope.launch {
             _uiState.update { it.copy(isLoadingRecommendation = true) }
             val candidates = try {
-                loadCurrentMeta()?.let { loadCandidates(it) }.orEmpty()
+                personalizeCandidates(loadCurrentMeta()?.let { loadCandidates(it) }.orEmpty())
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -406,6 +408,56 @@ internal class PostPlayRecommendationController(
             prefetchRecommendationDetails(preferences)
             recommendationJob = null
         }
+    }
+
+    /**
+     * Paxton's Playground: puts what the family loves first. Titles other profiles rated 7+ or
+     * favorited move to the front (adding a few the list didn't have), and titles this profile
+     * already rated or just watched are left out.
+     */
+    private suspend fun personalizeCandidates(base: List<MetaPreview>): List<MetaPreview> {
+        val store = personalCollectionsStore ?: return base
+        runCatching { store.refreshFamily() }
+        val family = runCatching { store.family.first() }.getOrDefault(emptyList())
+        val mine = store.ratings.value.keys
+        val currentKey = com.nuvio.tv.data.local.PersonalCollectionsStore.keyOf(
+            playbackController.contentType.orEmpty(),
+            playbackController.contentId.orEmpty()
+        )
+        fun keyOf(preview: MetaPreview) =
+            com.nuvio.tv.data.local.PersonalCollectionsStore.keyOf(preview.rawType, preview.id)
+        if (family.isEmpty()) return base.filter { keyOf(it) != currentKey && keyOf(it) !in mine }
+
+        val score = HashMap<String, Int>()
+        val titles = HashMap<String, com.nuvio.tv.data.local.SavedTitle>()
+        family.forEach { member ->
+            member.ratings.forEach { (key, rating) ->
+                if (rating >= 7) {
+                    score[key] = (score[key] ?: 0) + rating
+                    member.ratedTitles[key]?.let { titles.putIfAbsent(key, it) }
+                }
+            }
+            member.favorites.forEach { title ->
+                score[title.key] = (score[title.key] ?: 0) + 8
+                titles.putIfAbsent(title.key, title)
+            }
+        }
+        val currentIsMovie = playbackController.contentType
+            ?.let { com.nuvio.tv.data.local.PersonalCollectionsStore.isMovie(it) } ?: true
+        val usable = base.filter { keyOf(it) != currentKey && keyOf(it) !in mine }
+        val baseKeys = usable.map { keyOf(it) }.toSet()
+        val boosted = usable.filter { (score[keyOf(it)] ?: 0) > 0 }
+            .sortedByDescending { score[keyOf(it)] ?: 0 }
+        val extras = score.entries
+            .filter { (key, _) -> key !in baseKeys && key != currentKey && key !in mine }
+            .sortedByDescending { it.value }
+            .mapNotNull { (key, _) -> titles[key] }
+            // Keep suggestions the same kind as what was just watched (movie after a movie).
+            .filter { it.isMovie == currentIsMovie }
+            .take(3)
+            .map { it.toPreview() }
+        val rest = usable.filter { (score[keyOf(it)] ?: 0) == 0 }
+        return (boosted + extras + rest).distinctBy { keyOf(it) }
     }
 
     private fun prefetchRecommendationDetails(preferences: RatingPreferences) {

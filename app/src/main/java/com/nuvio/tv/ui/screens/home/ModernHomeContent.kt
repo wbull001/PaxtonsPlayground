@@ -334,6 +334,7 @@ fun ModernHomeContent(
             shouldActivateFocusedPosterFlow,
             trailerPlaybackTarget,
             uiState.focusedPosterBackdropExpandDelaySeconds,
+            uiState.ppBannerTrailerDelayMs,
             verticalRowListState.isScrollInProgress,
             // Re-run when the sidebar takes/returns focus so a pending expand cannot
             // complete while the user is on the Home button (#2815).
@@ -347,7 +348,8 @@ fun ModernHomeContent(
             if (verticalRowListState.isScrollInProgress) return@LaunchedEffect
             val selection = focusedCatalogSelection.value ?: return@LaunchedEffect
             if (selection.payload !is ModernPayload.Catalog) return@LaunchedEffect
-            val expansionDelayMs = (uiState.focusedPosterBackdropExpandDelaySeconds.coerceAtLeast(0) * 1000L).coerceAtLeast(150L)
+            val expansionDelayMs = (uiState.ppBannerTrailerDelayMs?.toLong()
+                ?: (uiState.focusedPosterBackdropExpandDelaySeconds.coerceAtLeast(0) * 1000L)).coerceAtLeast(150L)
             delay(expansionDelayMs)
             if (!lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
             if (shouldActivateFocusedPosterFlow &&

@@ -82,6 +82,9 @@ class PlayerViewModel @Inject constructor(
     private val mdbListRepository: MDBListRepository,
     private val mdbListSettingsDataStore: MDBListSettingsDataStore,
     private val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
+    private val personalCollectionsStore: com.nuvio.tv.data.local.PersonalCollectionsStore,
+    // Created here so the player can look up movie facts (runtime, credits scenes).
+    @Suppress("unused") private val ppMovieFactsService: com.nuvio.tv.core.tmdb.PpMovieFactsService,
     private val trailerService: TrailerService,
     private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val traktRelatedService: TraktRelatedService,
@@ -185,6 +188,16 @@ class PlayerViewModel @Inject constructor(
 
     fun currentPartyStream() = controller.currentPartyStream()
 
+    /** Paxton's Playground: after-credits heads-up and the "Not available yet" screen. */
+    val ppExtras: StateFlow<PpPlayerExtras>
+        get() = controller.ppExtras
+
+    fun ppTryAnotherSource() {
+        // The "Not available yet" screen hides while the source list is open and comes back
+        // if the viewer closes it without picking another source.
+        controller.onEvent(PlayerEvent.OnShowSourcesPanel)
+    }
+
     private val postPlayRecommendationController = PostPlayRecommendationController(
         playbackController = controller,
         playerSettingsDataStore = playerSettingsDataStore,
@@ -205,7 +218,8 @@ class PlayerViewModel @Inject constructor(
         trailerService = trailerService,
         trailerSettingsDataStore = trailerSettingsDataStore,
         trailerPlayerPool = trailerPlayerPool,
-        scope = viewModelScope
+        scope = viewModelScope,
+        personalCollectionsStore = personalCollectionsStore
     )
 
     val uiState: StateFlow<PlayerUiState>

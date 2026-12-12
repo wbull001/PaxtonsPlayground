@@ -531,6 +531,14 @@ class PlayerRuntimeController(
     internal var hasMarkedCurrentEpisodeCompleted: Boolean = false
     /** Paxton's Playground: true once the viewer is leaving the player for good. */
     internal var ppExitingPlayer: Boolean = false
+    /** Paxton's Playground: after-credits heads-up and the trailer check (see PpExtras). */
+    internal val ppExtras = MutableStateFlow(PpPlayerExtras())
+    internal var ppExtrasStreamKey: String? = null
+    internal var ppAfterCreditsAlertShown: Boolean = false
+    internal var ppShortFileChecked: Boolean = false
+    internal var ppFacts: com.nuvio.tv.core.tmdb.PpMovieFacts? = null
+    internal var ppFactsLoaded: Boolean = false
+    internal var ppFactsJob: Job? = null
     internal var lastKnownDuration: Long = 0L
 
     internal var playbackStartedForParentalGuide = false

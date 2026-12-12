@@ -209,7 +209,8 @@ class HomeEnrichmentRepositoryBoundaryTest {
                 every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())
             },
             trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
+            backgroundTrailerController = mockk(relaxed = true),
+            personalPlaybackSettingsStore = mockk<com.nuvio.tv.data.local.PersonalPlaybackSettingsStore>(relaxed = true) { io.mockk.every { settings } returns kotlinx.coroutines.flow.MutableStateFlow(com.nuvio.tv.data.local.PersonalPlaybackSettings()) }
         )
         viewModel.startupGracePeriodActive = false
         viewModel.externalMetaPrefetchEnabled = true

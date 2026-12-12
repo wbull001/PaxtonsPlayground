@@ -219,6 +219,7 @@ fun PlayerScreen(
     onOpenPartyMedia: (PartyMedia) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val ppExtrasState by viewModel.ppExtras.collectAsState()
     val playerBadges = rememberPlayerBadges(viewModel, uiState)
     val partyState by viewModel.party.state.collectAsState()
     val partyPlayback by viewModel.party.playback.collectAsState()
@@ -366,6 +367,8 @@ fun PlayerScreen(
         } else if (shouldConfirmNextEpisodeOnEnd) {
             returnToDetailsFromEndPrompt()
         } else if (uiState.error != null) {
+            exitPlayerFromError()
+        } else if (ppExtrasState.notAvailable != null) {
             exitPlayerFromError()
         } else if (uiState.showAudioOverlay || uiState.showSubtitleOverlay) {
             viewModel.onEvent(PlayerEvent.OnDismissTransientOverlay)
@@ -1485,7 +1488,8 @@ fun PlayerScreen(
                 showSwitchToMpvAction = uiState.showSwitchToMpvErrorAction &&
                     uiState.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER,
                 onSwitchToMpv = { viewModel.onEvent(PlayerEvent.OnSwitchToMpvPlayer) },
-                showReportAction = uiState.playbackIssueReportsEnabled,
+                showReportAction = uiState.playbackIssueReportsEnabled ||
+                    com.nuvio.tv.core.report.PpProblemReporter.isConfigured,
                 reportStatus = uiState.playbackIssueReportStatus,
                 reportId = uiState.playbackIssueReportId,
                 reportError = uiState.playbackIssueReportError,
@@ -1576,6 +1580,24 @@ fun PlayerScreen(
                 .then(playerControlsDim)
                 .reportSubtitleClearance(subtitleClearanceGapPx) { postPlayClearancePx = it },
         )
+
+        // Paxton's Playground: "there's a scene after the credits" heads-up.
+        PpAfterCreditsBanner(
+            visible = ppExtrasState.afterCreditsAlertVisible,
+            during = ppExtrasState.creditsSceneIsDuring,
+            modifier = Modifier.align(Alignment.TopEnd)
+        )
+
+        // Paxton's Playground: the "movie" is really a trailer or a clip.
+        ppExtrasState.notAvailable?.let { info ->
+            if (uiState.error == null && !uiState.showSourcesPanel) {
+                PpNotAvailableOverlay(
+                    info = info,
+                    onTryAnotherSource = { viewModel.ppTryAnotherSource() },
+                    onBack = exitPlayerFromError
+                )
+            }
+        }
 
         // Parental guide overlay (shows when video first starts playing)
         ParentalGuideOverlay(

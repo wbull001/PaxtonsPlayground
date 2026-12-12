@@ -788,6 +788,8 @@ open class MainActivity : ComponentActivity() {
                     com.nuvio.tv.ui.components.StarfieldHost()
                     // Paxton's Playground: rate-it prompt after a movie ends
                     com.nuvio.tv.ui.screens.collections.FinishedMoviePromptHost()
+                    // Paxton's Playground: "What's new" once after an update, on Home
+                    com.nuvio.tv.ui.screens.whatsnew.PpWhatsNewHost()
 
                     var startupDestination = StartupDestination.Loading
                     val surfaceContentReady = hasSeenAuthQrOnFirstLaunch != null &&
@@ -952,6 +954,7 @@ open class MainActivity : ComponentActivity() {
                     androidx.compose.runtime.SideEffect {
                         com.nuvio.tv.ui.components.StarfieldVisibility.routeAllowed =
                             currentRoute?.startsWith("player") != true
+                        com.nuvio.tv.ui.screens.whatsnew.PpRouteState.currentRoute = currentRoute
                     }
                     startupDestination = startupDestinationForRoute(actualRoute ?: startDestination)
 
@@ -1703,7 +1706,30 @@ private fun LegacySidebarScaffold(
                                 .fillMaxWidth()
                         ) {
                             Spacer(modifier = Modifier.height(30.dp))
-                            if (showProfileSelector && activeProfileName.isNotEmpty()) {
+                            if (!(showProfileSelector && activeProfileName.isNotEmpty())) {
+                                BrandWordmark(
+                                    contentDescription = stringResource(R.string.app_name),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(42.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.CenterStart)
+                            .offset(y = 28.dp)
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalAlignment = Alignment.Start
+                    ) {
+                        // Paxton's Playground: the profile name is the first item of this list, with the
+                        // same gap as the buttons, so it never overlaps Home. The slot is kept while the
+                        // sidebar is closed so the buttons don't jump when it opens.
+                        if (showProfileSelector && activeProfileName.isNotEmpty()) {
+                            if (isExpanded) {
                                 var isProfileFocused by remember { mutableStateOf(false) }
                                 val profileItemShape = NuvioTheme.shapes.navItem
                                 val profileLeadingInset = NuvioTheme.spacing.lg + NuvioTheme.spacing.xxs
@@ -1712,10 +1738,7 @@ private fun LegacySidebarScaffold(
                                 val profileGapAfterAvatar =
                                     (profileLabelStart - profileLeadingInset - profileAvatarSize).coerceAtLeast(NuvioTheme.spacing.none)
                                 val profileBgColor = if (isProfileFocused) NuvioTheme.colors.FocusBackground else Color.Transparent
-                                Box(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    contentAlignment = Alignment.Center
-                                ) {
+                                Box(modifier = Modifier.offset(x = NuvioTheme.spacing.md)) {
                                     Row(
                                         modifier = Modifier
                                             .width(itemWidth)
@@ -1749,24 +1772,9 @@ private fun LegacySidebarScaffold(
                                     }
                                 }
                             } else {
-                                BrandWordmark(
-                                    contentDescription = stringResource(R.string.app_name),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(42.dp)
-                                )
+                                Spacer(modifier = Modifier.height(sidebarTokens.itemHeight))
                             }
                         }
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.CenterStart)
-                            .offset(y = 28.dp)
-                            .fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                        horizontalAlignment = Alignment.Start
-                    ) {
                         drawerItems.forEach { item ->
                             key(item.route) {
                                 LegacySidebarButton(

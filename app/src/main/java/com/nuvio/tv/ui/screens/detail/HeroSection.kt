@@ -145,6 +145,8 @@ fun HeroContentSection(
     onTruncationChanged: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
+    // Paxton's Playground: no Play until the movie is out on digital (turns back on by itself).
+    val ppStreamingLock = rememberPpStreamingLock(meta)
     val isSeriesApi = remember(meta.apiType) {
         meta.apiType.equals("series", ignoreCase = true) || meta.apiType.equals("tv", ignoreCase = true)
     }
@@ -275,8 +277,13 @@ fun HeroContentSection(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         PlayButton(
-                            text = if (isPlayEnabled) nextToWatch?.displayText else stringResource(R.string.playback_unavailable),
+                            text = when {
+                                ppStreamingLock != null -> stringResource(R.string.pp_not_streaming_yet)
+                                isPlayEnabled -> nextToWatch?.displayText
+                                else -> stringResource(R.string.playback_unavailable)
+                            },
                             enabled = isPlayEnabled,
+                            locked = ppStreamingLock != null,
                             onClick = onPlayClick,
                             onLongPress = onPlayLongPress,
                             focusRequester = playButtonFocusRequester,
@@ -357,6 +364,8 @@ fun HeroContentSection(
                         }
                     }
 
+                    ppStreamingLock?.let { PpStreamingLockMessage(lock = it) }
+
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
                     // Director/Writer line above description
@@ -409,6 +418,8 @@ fun HeroContentSection(
 internal fun PlayButton(
     text: String?,
     enabled: Boolean = true,
+    /** Paxton's Playground: shown greyed out and does nothing when pressed (still focusable). */
+    locked: Boolean = false,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onLongPress: (() -> Unit)? = null,
@@ -432,7 +443,7 @@ internal fun PlayButton(
         onClick = {
             if (longPressTriggered) {
                 longPressTriggered = false
-            } else {
+            } else if (!locked) {
                 onClick()
             }
         },
@@ -448,14 +459,14 @@ internal fun PlayButton(
                 if (native.action == AndroidKeyEvent.ACTION_DOWN && native.repeatCount == 0 && isSelectKey(native.keyCode)) {
                     longPressTriggered = false
                 }
-                if (enabled && onLongPress != null && native.action == AndroidKeyEvent.ACTION_DOWN) {
+                if (enabled && !locked && onLongPress != null && native.action == AndroidKeyEvent.ACTION_DOWN) {
                     if (native.keyCode == AndroidKeyEvent.KEYCODE_MENU) {
                         longPressTriggered = true
                         if (native.repeatCount == 0) onLongPress()
                         return@onPreviewKeyEvent true
                     }
                 }
-                if (enabled && onLongPress != null &&
+                if (enabled && !locked && onLongPress != null &&
                     longPressKeyTracker.handle(native, ::isSelectKey) {
                         longPressTriggered = true
                         onLongPress()
@@ -483,12 +494,21 @@ internal fun PlayButton(
                     Modifier
                 }
             ),
-        colors = ButtonDefaults.colors(
-            containerColor = androidx.compose.ui.graphics.Color.White,
-            focusedContainerColor = androidx.compose.ui.graphics.Color.White,
-            contentColor = androidx.compose.ui.graphics.Color.Black,
-            focusedContentColor = androidx.compose.ui.graphics.Color.Black
-        ),
+        colors = if (locked) {
+            ButtonDefaults.colors(
+                containerColor = androidx.compose.ui.graphics.Color(0xFF3A3A3A),
+                focusedContainerColor = androidx.compose.ui.graphics.Color(0xFF555555),
+                contentColor = androidx.compose.ui.graphics.Color(0xFFB0B0B0),
+                focusedContentColor = androidx.compose.ui.graphics.Color(0xFFDDDDDD)
+            )
+        } else {
+            ButtonDefaults.colors(
+                containerColor = androidx.compose.ui.graphics.Color.White,
+                focusedContainerColor = androidx.compose.ui.graphics.Color.White,
+                contentColor = androidx.compose.ui.graphics.Color.Black,
+                focusedContentColor = androidx.compose.ui.graphics.Color.Black
+            )
+        },
         shape = ButtonDefaults.shape(
             shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
         ),

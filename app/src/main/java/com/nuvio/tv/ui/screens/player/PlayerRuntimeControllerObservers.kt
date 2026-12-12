@@ -15,6 +15,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
@@ -512,7 +513,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
             val wasEnabled = skipIntroEnabled
             skipIntroEnabled = settings.skipIntroEnabled
             parentalGuideEnabled = settings.parentalGuideEnabled
-            autoSkipSegmentTypes = settings.autoSkipSegmentTypes
+            autoSkipSegmentTypes = ppPersonalizeAutoSkip(settings.autoSkipSegmentTypes)
             playerSettingsInitialized = true
 
             // Fetch parental guide on first settings emission (after we know
@@ -774,7 +775,49 @@ internal fun PlayerRuntimeController.resolvePendingInitialResumePosition(): Long
     if (target <= 0L && saved.progressPercent == null) {
         clearPendingInitialResumePosition()
     }
+    // Paxton's Playground: back up a little when resuming, so the line you stopped on replays.
+    if (target > PP_RESUME_REWIND_MIN_POSITION_MS) {
+        return (target - PP_RESUME_REWIND_MS).coerceAtLeast(0L)
+    }
     return target.coerceAtLeast(0L)
+}
+
+private const val PP_RESUME_REWIND_MS = 10_000L
+private const val PP_RESUME_REWIND_MIN_POSITION_MS = 30_000L
+
+/**
+ * Paxton's Playground: each profile's "Skip intros and recaps" switch. Intros are skipped when it
+ * is on; recaps only when this profile watched the show within the last 24 hours.
+ */
+internal suspend fun PlayerRuntimeController.ppPersonalizeAutoSkip(
+    base: Set<com.nuvio.tv.data.local.AutoSkipSegmentType>
+): Set<com.nuvio.tv.data.local.AutoSkipSegmentType> {
+    val personal = com.nuvio.tv.data.local.PersonalPlaybackSettingsStore.instance?.settings?.value ?: return base
+    val intro = com.nuvio.tv.data.local.AutoSkipSegmentType.INTRO
+    val recap = com.nuvio.tv.data.local.AutoSkipSegmentType.RECAP
+    if (!personal.autoSkipIntros) return base - intro - recap
+    val result = base.toMutableSet()
+    result += intro
+    val showKey = com.nuvio.tv.data.local.PersonalCollectionsStore.keyOf(contentType.orEmpty(), contentId.orEmpty())
+    val lastActivityAt = runCatching {
+        com.nuvio.tv.data.local.PersonalCollectionsStore.instance?.lastActivityAt(showKey)
+    }.getOrNull()
+    // Any other episode of this show this profile played, even partly.
+    val thisEpisode = currentSeason to currentEpisode
+    val lastEpisodeAt = contentId?.takeIf { it.isNotBlank() }?.let { id ->
+        kotlinx.coroutines.withTimeoutOrNull(1_500L) {
+            runCatching {
+                watchProgressRepository.getAllEpisodeProgress(id).first()
+                    .filterKeys { it != thisEpisode }
+                    .values.maxOfOrNull { it.lastWatched }
+            }.getOrNull()
+        }
+    }
+    val lastWatchedAt = listOfNotNull(lastActivityAt, lastEpisodeAt).maxOrNull()
+    val watchedRecently = lastWatchedAt != null &&
+        System.currentTimeMillis() - lastWatchedAt < 24L * 60L * 60L * 1000L
+    if (watchedRecently) result += recap else result -= recap
+    return result
 }
 
 internal fun PlayerRuntimeController.clearPendingInitialResumePosition() {

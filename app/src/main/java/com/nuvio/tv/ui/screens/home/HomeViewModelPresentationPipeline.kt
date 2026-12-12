@@ -73,6 +73,8 @@ private data class LayoutUiPrefs(
     val detailImdbRatingsVisibility: DetailImdbRatingsVisibility = DetailImdbRatingsVisibility.SHOW_ALL,
     val focusedBackdropExpandEnabled: Boolean,
     val focusedBackdropExpandDelaySeconds: Int,
+    /** Paxton's Playground: the profile's banner-trailer wait, in milliseconds (wins over seconds). */
+    val ppBannerTrailerDelayMs: Int? = null,
     val focusedBackdropTrailerEnabled: Boolean,
     val focusedBackdropTrailerMuted: Boolean,
     val focusedBackdropTrailerPlaybackTarget: FocusedPosterTrailerPlaybackTarget,
@@ -198,8 +200,9 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
         combine(
             baseLayoutUiPrefsFlow,
             modernLayoutPrefsFlow,
-            layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled
-        ) { basePrefs, modernPrefs, heroDescriptionAutoScrollEnabled ->
+            layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled,
+            personalPlaybackSettingsStore.settings
+        ) { basePrefs, modernPrefs, heroDescriptionAutoScrollEnabled, personal ->
             basePrefs.copy(
                 modernLandscapePostersEnabled = modernPrefs.landscapePosters,
                 modernHeroFullScreenBackdropEnabled = modernPrefs.fullScreenBackdrop,
@@ -207,6 +210,14 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
                 alwaysShowLandscapeClearlogo = modernPrefs.alwaysShowLandscapeClearlogo,
                 detailImdbRatingsVisibility = modernPrefs.detailImdbRatingsVisibility,
                 heroDescriptionAutoScrollEnabled = heroDescriptionAutoScrollEnabled,
+                // Paxton's Playground: each profile's own banner-trailer switch and wait time.
+                // The trailer always plays in the big banner, never inside the poster card.
+                focusedBackdropTrailerEnabled = personal.bannerTrailerEnabled,
+                focusedBackdropExpandEnabled = basePrefs.focusedBackdropExpandEnabled || personal.bannerTrailerEnabled,
+                focusedBackdropExpandDelaySeconds = (personal.bannerTrailerDelayMs + 999) / 1000,
+                ppBannerTrailerDelayMs = personal.bannerTrailerDelayMs,
+                focusedBackdropTrailerPlaybackTarget =
+                    com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget.HERO_MEDIA_NO_EXPAND,
             )
         }
             .distinctUntilChanged()
@@ -257,6 +268,7 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
                         detailImdbRatingsVisibility = prefs.detailImdbRatingsVisibility,
                         focusedPosterBackdropExpandEnabled = prefs.focusedBackdropExpandEnabled,
                         focusedPosterBackdropExpandDelaySeconds = prefs.focusedBackdropExpandDelaySeconds,
+                        ppBannerTrailerDelayMs = prefs.ppBannerTrailerDelayMs,
                         focusedPosterBackdropTrailerEnabled = prefs.focusedBackdropTrailerEnabled,
                         focusedPosterBackdropTrailerMuted = prefs.focusedBackdropTrailerMuted,
                         focusedPosterBackdropTrailerPlaybackTarget = prefs.focusedBackdropTrailerPlaybackTarget,

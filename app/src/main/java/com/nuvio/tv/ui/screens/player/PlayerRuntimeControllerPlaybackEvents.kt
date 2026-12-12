@@ -469,6 +469,7 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                     updateMpvTracksOnTick()
                     updateMpvChaptersOnTick()
                     recomputeChapterSkipIntervalsIfNeeded()
+                    ppOnProgressTick(pos, playerDuration)
                     updateActiveSkipInterval(pos)
                     if (!_playbackTimeline.value.isLive) {
                         evaluatePostPlayOverlayVisibility(
@@ -538,6 +539,7 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                     }
                 }
                 recomputeChapterSkipIntervalsIfNeeded()
+                ppOnProgressTick(pos, playerDuration.coerceAtLeast(0L))
                 updateActiveSkipInterval(pos)
                 if (!_playbackTimeline.value.isLive) {
                     evaluatePostPlayOverlayVisibility(
@@ -657,6 +659,11 @@ internal fun PlayerRuntimeController.stopWatchProgressSaving() {
 
 internal fun PlayerRuntimeController.submitPlaybackIssueReport() {
     val state = _uiState.value
+    // Paxton's Playground: reports go to the owner's phone instead of the upstream service.
+    if (com.nuvio.tv.core.report.PpProblemReporter.isConfigured) {
+        ppSubmitProblemReport()
+        return
+    }
     if (!state.playbackIssueReportsEnabled) return
     if (state.playbackIssueReportStatus == PlaybackIssueReportStatus.Sending ||
         state.playbackIssueReportStatus == PlaybackIssueReportStatus.Sent
@@ -754,6 +761,64 @@ internal fun PlayerRuntimeController.submitPlaybackIssueReport() {
                             playbackIssueReportStatus = PlaybackIssueReportStatus.Failed,
                             playbackIssueReportId = null,
                             playbackIssueReportError = error.message ?: "Unable to send report"
+                        )
+                    }
+                )
+            }
+        }
+    }
+}
+
+private fun PlayerRuntimeController.ppSubmitProblemReport() {
+    val state = _uiState.value
+    if (state.playbackIssueReportStatus == PlaybackIssueReportStatus.Sending ||
+        state.playbackIssueReportStatus == PlaybackIssueReportStatus.Sent
+    ) return
+    val timeline = _playbackTimeline.value
+    val explanation = PlayerErrorExplainer.explain(state.error)
+    val episodeLabel = if (currentSeason != null && currentEpisode != null) {
+        " S%02dE%02d".format(currentSeason, currentEpisode)
+    } else ""
+    val report = com.nuvio.tv.core.report.PpProblemReporter.Report(
+        profileName = com.nuvio.tv.data.local.PersonalCollectionsStore.instance?.profileName(profileId),
+        title = (contentName?.takeIf { it.isNotBlank() } ?: title) + episodeLabel,
+        problem = explanation?.let { context.getString(it.textRes) }
+            ?: state.error?.takeIf { it.isNotBlank() }?.take(200)
+            ?: "Reported from the player",
+        errorCode = explanation?.code,
+        sourceName = state.currentStreamName,
+        addonName = currentAddonName,
+        playerEngine = currentInternalPlayerEngine.name,
+        positionMs = timeline.currentPosition.takeIf { it > 0L },
+        durationMs = timeline.duration.takeIf { it > 0L }
+    )
+    val requestVersion = playbackIssueReportRequestVersion.incrementAndGet()
+    _uiState.update {
+        it.copy(
+            playbackIssueReportStatus = PlaybackIssueReportStatus.Sending,
+            playbackIssueReportId = null,
+            playbackIssueReportError = null
+        )
+    }
+    scope.launch {
+        val result = com.nuvio.tv.core.report.PpProblemReporter.send(report)
+        _uiState.update { current ->
+            if (playbackIssueReportRequestVersion.get() != requestVersion) {
+                current
+            } else {
+                result.fold(
+                    onSuccess = { id ->
+                        current.copy(
+                            playbackIssueReportStatus = PlaybackIssueReportStatus.Sent,
+                            playbackIssueReportId = id,
+                            playbackIssueReportError = null
+                        )
+                    },
+                    onFailure = {
+                        current.copy(
+                            playbackIssueReportStatus = PlaybackIssueReportStatus.Failed,
+                            playbackIssueReportId = null,
+                            playbackIssueReportError = context.getString(com.nuvio.tv.R.string.pp_report_failed)
                         )
                     }
                 )
@@ -1011,6 +1076,8 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
     val parentContentType = contentType?.takeIf { it.isNotEmpty() } ?: return
 
     if (position < 1000) return
+    // Paxton's Playground: a trailer posing as the movie never saves progress.
+    if (ppExtras.value.notAvailable != null) return
 
     val fallbackPercent = if (duration <= 0L) 5f else null
 

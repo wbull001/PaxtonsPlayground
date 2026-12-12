@@ -68,6 +68,31 @@ private const val FOREGROUND_PULL_MIN_INTERVAL_MS = 60_000L
 private const val SETTINGS_SYNC_PLATFORM = "tv"
 private const val PLAYER_SETTINGS_FEATURE = "player_settings"
 
+/** Paxton's Playground: the main profile. Every other profile follows its settings. */
+private const val PP_MAIN_PROFILE_ID = 1
+
+/** Paxton's Playground: features each family profile keeps entirely for itself. */
+private val ppFamilyOwnFeatures = setOf(
+    "personal_collections",
+    "pp_personal_settings",
+    "track_preference",
+    "trakt_settings",
+    "experience_settings"
+)
+
+/** Paxton's Playground: settings family profiles may change themselves; all others follow the main profile. */
+private val ppFamilyPersonalKeys = mapOf(
+    PLAYER_SETTINGS_FEATURE to setOf(
+        "subtitle_preferred_language",
+        "subtitle_secondary_language",
+        "subtitle_use_forced_subtitles",
+        "subtitle_size",
+        "preferred_audio_language",
+        "secondary_preferred_audio_language",
+        "stream_auto_play_next_episode_enabled"
+    )
+)
+
 private val catalogKeysExcludedFromProfileSettingsBlob = setOf(
     "home_catalog_order_keys",
     "disabled_home_catalog_keys",
@@ -214,7 +239,10 @@ class ProfileSettingsSyncService @Inject constructor(
         "debrid_settings",
         "animeskip_settings",
         "track_preference",
-        AmbientModeDataStore.FEATURE
+        AmbientModeDataStore.FEATURE,
+        // Paxton's Playground: favorites, watchlist, ratings and recent activity follow the profile.
+        com.nuvio.tv.data.local.PersonalCollectionsStore.FEATURE,
+        com.nuvio.tv.data.local.PersonalPlaybackSettingsStore.FEATURE
     )
 
     init {
@@ -251,7 +279,14 @@ class ProfileSettingsSyncService @Inject constructor(
             try {
                 val profileId = profileManager.activeProfileId.value
                 val inheritedPluginSettingsApplied = pullInheritedPluginSettings(profileId)
-                val blob = pullProfileFromRemote(profileId)
+                // Paxton's Playground: family profiles follow the main profile's settings, keeping
+                // only their own lists and the few settings they are allowed to change.
+                val familyFeatures = if (profileId != PP_MAIN_PROFILE_ID) buildFamilyFeatures(profileId) else null
+                val blob = if (familyFeatures != null) {
+                    buildJsonObject { put("features", familyFeatures) }
+                } else {
+                    pullProfileFromRemote(profileId)
+                }
                 lastForegroundPullAtMs = SystemClock.elapsedRealtime()
                 if (blob == null) {
                     Log.d(TAG, "No remote profile settings blob for profile $profileId; keeping local settings")
@@ -404,6 +439,65 @@ class ProfileSettingsSyncService @Inject constructor(
         }
         withJwtRefreshRetry {
             postgrest.rpc("sync_push_profile_settings_blob", params)
+        }
+    }
+
+    /**
+     * Paxton's Playground: reads one feature of any profile on this account from the server, as
+     * its string values. Used to show other profiles' favorites, ratings and activity.
+     */
+    suspend fun pullRemoteFeatureStrings(profileId: Int, feature: String): Map<String, String>? =
+        withContext(Dispatchers.IO) {
+            if (!authManager.isAuthenticated) return@withContext null
+            val blob = runCatching { pullProfileFromRemote(profileId) }.getOrNull()
+                ?: return@withContext null
+            val featureJson = (blob["features"] as? JsonObject)?.get(feature) as? JsonObject
+                ?: return@withContext null
+            val result = HashMap<String, String>()
+            featureJson.forEach { (keyName, encoded) ->
+                val obj = encoded as? JsonObject ?: return@forEach
+                if (obj["type"]?.jsonPrimitive?.contentOrNull != "string") return@forEach
+                val value = obj["value"]?.jsonPrimitive?.contentOrNull ?: return@forEach
+                result[keyName] = value
+            }
+            result
+        }
+
+    /**
+     * Paxton's Playground: the main profile's settings, with this family profile's own features
+     * and personal keys laid over them. Null when the main profile has nothing on the server.
+     */
+    private suspend fun buildFamilyFeatures(profileId: Int): JsonObject? {
+        val primary = pullProfileFromRemote(PP_MAIN_PROFILE_ID)?.get("features") as? JsonObject
+            ?: return null
+        val own = pullProfileFromRemote(profileId)?.get("features") as? JsonObject
+        return buildJsonObject {
+            syncedFeatures.forEach { feature ->
+                val ownFeature = own?.get(feature) as? JsonObject
+                if (feature in ppFamilyOwnFeatures) {
+                    if (ownFeature != null) put(feature, ownFeature)
+                    return@forEach
+                }
+                val base = primary[feature] as? JsonObject
+                if (base == null) {
+                    if (ownFeature != null) put(feature, ownFeature)
+                    return@forEach
+                }
+                val personalKeys = ppFamilyPersonalKeys[feature]
+                if (personalKeys.isNullOrEmpty()) {
+                    put(feature, base)
+                    return@forEach
+                }
+                put(feature, buildJsonObject {
+                    base.forEach { (keyName, value) ->
+                        if (keyName !in personalKeys) put(keyName, value)
+                    }
+                    personalKeys.forEach { keyName ->
+                        val value = ownFeature?.get(keyName) ?: base[keyName]
+                        if (value != null) put(keyName, value)
+                    }
+                })
+            }
         }
     }
 

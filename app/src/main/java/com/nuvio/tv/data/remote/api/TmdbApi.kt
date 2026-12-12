@@ -97,6 +97,12 @@ interface TmdbApi {
         @Query("api_key") apiKey: String
     ): Response<TmdbMovieReleaseDatesResponse>
 
+    @GET("movie/{movie_id}/keywords")
+    suspend fun getMovieKeywords(
+        @Path("movie_id") movieId: Int,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbMovieKeywordsResponse>
+
     @GET("tv/{tv_id}/content_ratings")
     suspend fun getTvContentRatings(
         @Path("tv_id") tvId: Int,
@@ -527,7 +533,20 @@ data class TmdbMovieReleaseDateCountry(
 
 @JsonClass(generateAdapter = true)
 data class TmdbMovieReleaseDateItem(
-    @Json(name = "certification") val certification: String? = null
+    @Json(name = "certification") val certification: String? = null,
+    @Json(name = "type") val type: Int? = null,
+    @Json(name = "release_date") val releaseDate: String? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbMovieKeywordsResponse(
+    @Json(name = "keywords") val keywords: List<TmdbKeywordItem>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbKeywordItem(
+    @Json(name = "id") val id: Int? = null,
+    @Json(name = "name") val name: String? = null
 )
 
 @JsonClass(generateAdapter = true)

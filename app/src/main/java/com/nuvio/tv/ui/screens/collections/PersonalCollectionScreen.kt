@@ -68,6 +68,17 @@ fun PersonalCollectionScreen(
         if (collection == PersonalCollection.WATCHLIST) viewModel.recommendations
         else flowOf(emptyList<ProfileRecommendation>())
     }.collectAsState(initial = emptyList())
+    // Paxton's Playground: the Favorites tab also shows family activity, your ratings and family favorites.
+    val isFavorites = collection == PersonalCollection.FAVORITES
+    val myRated by remember(collection) {
+        if (isFavorites) viewModel.myRatedTitles else flowOf(emptyList<Pair<SavedTitle, Int>>())
+    }.collectAsState(initial = emptyList())
+    val family by remember(collection) {
+        if (isFavorites) viewModel.family else flowOf(emptyList<com.nuvio.tv.data.local.FamilyMember>())
+    }.collectAsState(initial = emptyList())
+    val familyActivity by remember(collection) {
+        if (isFavorites) viewModel.familyActivity else flowOf(emptyList<com.nuvio.tv.data.local.FamilyActivityItem>())
+    }.collectAsState(initial = emptyList())
     val movies = remember(items) { items.filter { it.isMovie } }
     val shows = remember(items) { items.filterNot { it.isMovie } }
     val contentFocusRequester = LocalContentFocusRequester.current
@@ -145,6 +156,51 @@ fun PersonalCollectionScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary
                     )
+                }
+            }
+            if (isFavorites) {
+                if (familyActivity.isNotEmpty()) {
+                    item(key = "family_activity") {
+                        FamilyActivityRow(
+                            activity = familyActivity,
+                            onOpen = onNavigateToDetail,
+                            onAdd = { viewModel.addToWatchlist(it) }
+                        )
+                    }
+                }
+                if (myRated.isNotEmpty()) {
+                    item(key = "my_ratings") {
+                        CollectionRow(
+                            label = stringResource(R.string.pp_your_ratings),
+                            titles = myRated.map { it.first },
+                            ratings = ratings,
+                            firstFocusRequester = null,
+                            onOpen = onNavigateToDetail,
+                            onRemove = {}
+                        )
+                    }
+                }
+                family.filter { it.favorites.isNotEmpty() }.forEach { member ->
+                    item(key = "family_fav_${member.profileId}") {
+                        CollectionRow(
+                            label = stringResource(R.string.pp_family_favorites, member.name),
+                            titles = member.favorites,
+                            ratings = member.ratings,
+                            firstFocusRequester = null,
+                            onOpen = onNavigateToDetail,
+                            // Long-press a family member's favorite to add it to your Watchlist.
+                            onRemove = { viewModel.addToWatchlist(it) }
+                        )
+                    }
+                }
+                if (familyActivity.isNotEmpty() || family.any { it.favorites.isNotEmpty() }) {
+                    item(key = "family_hint") {
+                        Text(
+                            text = stringResource(R.string.pp_long_press_to_add),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = NuvioTheme.colors.TextSecondary
+                        )
+                    }
                 }
             }
         }
@@ -295,6 +351,73 @@ private fun RecommendedByBadge(rating: Int, names: List<String>, modifier: Modif
     }
 }
 
+/** Paxton's Playground: what the family has been watching, newest first. */
+@Composable
+private fun FamilyActivityRow(
+    activity: List<com.nuvio.tv.data.local.FamilyActivityItem>,
+    onOpen: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit,
+    onAdd: (SavedTitle) -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(R.string.pp_family_activity),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = NuvioTheme.colors.TextPrimary
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(18.dp),
+            contentPadding = PaddingValues(vertical = 10.dp)
+        ) {
+            items(activity, key = { "act:" + it.who + ":" + it.entry.kind + ":" + it.entry.title.key }) { item ->
+                val saved = item.entry.title
+                Box {
+                    GridContentCard(
+                        item = saved.toPreview(),
+                        onClick = { onOpen(saved.id, saved.type, saved.addonBaseUrl) },
+                        showLabel = true,
+                        onLongPress = { onAdd(saved) }
+                    )
+                    ActivityBadge(
+                        item = item,
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(8.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** "Mom · ★ 9", "Mom · Finished" or "Mom · Watching". */
+@Composable
+private fun ActivityBadge(item: com.nuvio.tv.data.local.FamilyActivityItem, modifier: Modifier = Modifier) {
+    val rating = item.entry.rating
+    val action = when (item.entry.kind) {
+        com.nuvio.tv.data.local.ActivityEntry.FINISHED -> stringResource(R.string.pp_activity_finished)
+        com.nuvio.tv.data.local.ActivityEntry.WATCHED -> stringResource(R.string.pp_activity_watching)
+        else -> null
+    }
+    Row(
+        modifier = modifier
+            .background(Color(0xE60B0D16), RoundedCornerShape(50))
+            .padding(horizontal = 9.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(text = item.who, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Spacer(modifier = Modifier.width(6.dp))
+        if (rating != null) {
+            Text(text = "\u2605", color = WatchlistGold, fontSize = 13.sp)
+            Spacer(modifier = Modifier.width(3.dp))
+            Text(text = rating.toString(), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        } else if (action != null) {
+            Text(text = action, color = Color(0xFFD1D5DB), fontSize = 13.sp, maxLines = 1)
+        }
+    }
+}
+
 /** Gold star with the profile's own rating, drawn on the poster's top corner. */
 @Composable
 private fun RatingBadge(rating: Int, modifier: Modifier = Modifier) {
@@ -348,7 +471,7 @@ private fun EmptyCollectionCard(collection: PersonalCollection, modifier: Modifi
     }
 }
 
-private fun SavedTitle.toPreview(): MetaPreview = MetaPreview(
+internal fun SavedTitle.toPreview(): MetaPreview = MetaPreview(
     id = id,
     type = ContentType.fromString(type),
     rawType = type,

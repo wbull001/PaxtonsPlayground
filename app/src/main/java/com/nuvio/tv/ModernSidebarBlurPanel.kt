@@ -147,27 +147,10 @@ internal fun ModernSidebarBlurPanel(
             )
             .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs)
     ) {
-        if (showProfileSelector && activeProfileName.isNotEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .offset(y = NuvioTheme.spacing.md),
-                contentAlignment = Alignment.Center
-            ) {
-                SidebarProfileItem(
-                    profileName = activeProfileName,
-                    profileColorHex = activeProfileColorHex,
-                    profileAvatarImageUrl = activeProfileAvatarImageUrl,
-                    focusEnabled = keepSidebarFocusDuringCollapse,
-                    labelAlpha = sidebarLabelAlpha,
-                    onFocusChanged = { focused ->
-                        if (focused) onDrawerItemFocused(drawerItems.size)
-                    },
-                    onClick = onSwitchProfile,
-                    modifier = Modifier.fillMaxWidth(0.92f)
-                )
-            }
-        } else {
+        // Paxton's Playground: the profile name now sits in the same list as the buttons below
+        // (same gap as between Home and Search), so it can never overlap the Home button.
+        val ppShowProfileInList = showProfileSelector && activeProfileName.isNotEmpty()
+        if (!ppShowProfileInList) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -182,9 +165,9 @@ internal fun ModernSidebarBlurPanel(
                     alpha = sidebarLabelAlpha
                 )
             }
-        }
 
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+        }
 
         Column(
             modifier = Modifier
@@ -197,6 +180,20 @@ internal fun ModernSidebarBlurPanel(
                 modifier = Modifier.offset(y = (-12).dp),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm - NuvioTheme.spacing.xxs)
             ) {
+                if (ppShowProfileInList) {
+                    SidebarProfileItem(
+                        profileName = activeProfileName,
+                        profileColorHex = activeProfileColorHex,
+                        profileAvatarImageUrl = activeProfileAvatarImageUrl,
+                        focusEnabled = keepSidebarFocusDuringCollapse,
+                        labelAlpha = sidebarLabelAlpha,
+                        onFocusChanged = { focused ->
+                            if (focused) onDrawerItemFocused(drawerItems.size)
+                        },
+                        onClick = onSwitchProfile,
+                        modifier = Modifier.fillMaxWidth(0.92f)
+                    )
+                }
                 drawerItems.forEachIndexed { index, item ->
                     key(item.route) {
                         SidebarNavigationItem(
