@@ -368,7 +368,8 @@ class CollectionsDataStore @Inject constructor(
             CollectionFolder(
                 id = folder.id,
                 title = folder.title,
-                coverImageUrl = folder.coverImageUrl,
+                // Paxton's Playground: the Sports tiles always use the pictures built into the app.
+                coverImageUrl = PpCollectionCovers.coverFor(this@toDomain.title, folder.title) ?: folder.coverImageUrl,
                 focusGifUrl = folder.focusGifUrl,
                 focusGifEnabled = folder.focusGifEnabled ?: true,
                 coverEmoji = folder.coverEmoji,
@@ -463,4 +464,30 @@ class CollectionsDataStore @Inject constructor(
         withWatchProviders = withWatchProviders,
         withoutWatchProviders = withoutWatchProviders
     )
+}
+
+/**
+ * Paxton's Playground: cover pictures built into the app for the Sports collection, matched by
+ * tile name (capitals, spaces and symbols don't matter, so "MMA/Boxing" and "mma boxing" both
+ * match). The pictures live in the public PaxPlayImages repository on GitHub. Renaming a tile, or
+ * the collection no longer having "sport" in its name, falls back to the picture set in the app.
+ */
+internal object PpCollectionCovers {
+    private const val BASE_URL = "https://raw.githubusercontent.com/wbull001/PaxPlayImages/main/"
+
+    private val sportsCovers = mapOf(
+        "golf" to "GOLF.webp",
+        "livenow" to "LiveNow.webp",
+        "today" to "Today.webp",
+        "mmaboxing" to "McGregor%20UFC%2016x9%20white.webp",
+        "americanfootball" to "Bills_NFL_bw_white.webp",
+        "football" to "Bills_NFL_bw_white.webp",
+        "nfl" to "Bills_NFL_bw_white.webp"
+    )
+
+    fun coverFor(collectionTitle: String, folderTitle: String): String? {
+        if (!collectionTitle.contains("sport", ignoreCase = true)) return null
+        val key = folderTitle.lowercase().filter { it.isLetterOrDigit() }
+        return sportsCovers[key]?.let { BASE_URL + it }
+    }
 }

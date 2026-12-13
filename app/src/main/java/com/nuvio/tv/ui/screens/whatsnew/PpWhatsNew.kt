@@ -201,7 +201,7 @@ class PpWhatsNewViewModel @Inject constructor(
     private companion object {
         const val PREFS = "pp_whats_new"
         const val KEY_FIRST_VERSION = "first_installed_version"
-        const val BUNDLED_NOTES_VERSION = "1.3.2"
+        const val BUNDLED_NOTES_VERSION = "1.3.3"
         const val MAX_LINES = 12
         /** Leaving the app for this long (TV turned off, another app) means it was reopened. */
         const val REOPEN_AFTER_MS = 30L * 60L * 1000L

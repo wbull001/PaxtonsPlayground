@@ -181,12 +181,15 @@ internal data class ProfileJson(
     val profileBackgroundId: String? = null,
     val profileBackgroundUrl: String? = null
 ) {
+    // Paxton's Playground: every profile except the main one always uses the main profile's
+    // addons and plugins, so a new family profile finds streams right away (collections and
+    // Home rows already follow the main profile, and they need its addons to work).
     fun toDomain() = UserProfile(
         id = id,
         name = name,
         avatarColorHex = avatarColorHex,
-        usesPrimaryAddons = usesPrimaryAddons,
-        usesPrimaryPlugins = usesPrimaryPlugins,
+        usesPrimaryAddons = usesPrimaryAddons || id != 1,
+        usesPrimaryPlugins = usesPrimaryPlugins || id != 1,
         avatarId = avatarId,
         avatarUrl = avatarUrl,
         profileBackgroundId = profileBackgroundId,

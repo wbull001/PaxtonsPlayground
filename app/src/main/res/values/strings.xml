@@ -3724,10 +3724,9 @@
     <string name="pp_whats_new_scroll_hint">Press down on the remote to see more</string>
     <string name="pp_whats_new_end_hint">That\'s everything.</string>
     <string-array name="pp_whats_new_bundled">
-        <item>New \"Remind me\" bell on movies that aren\'t out yet and on shows that are still running. When it\'s out, it goes on your Watchlist and you get a note on Home.</item>
-        <item>Episode ratings now come straight from IMDb.</item>
-        <item>Episode dates no longer show a day early.</item>
-        <item>Every profile now gets the same collections and Home rows as the main profile.</item>
+        <item>New Paxton\'s Playground logo, app icon and TV banner.</item>
+        <item>New profiles now get all the same addons as the main profile, so sports and everything else play right away.</item>
+        <item>New pictures on the Sports tiles.</item>
     </string-array>
     <!-- Paxton's Playground: Remind me -->
     <string name="pp_remind_me_movie">Remind me when it\'s out</string>

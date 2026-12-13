@@ -139,8 +139,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1088
-        versionName = "1.3.2"
+        versionCode = 1089
+        versionName = "1.3.3"
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
         buildConfigField("String", "INTRODB_API_URL", "\"${localProperties.getProperty("INTRODB_API_URL", "")}\"")
@@ -391,6 +391,42 @@ androidComponents {
         variant.sources.assets?.addGeneratedSourceDirectory(embedTask, EmbedUpdateDexMetadataTask::outputDirectory)
     }
 }
+
+// Paxton's Playground: after a release build, put the files to upload to GitHub in one folder on
+// the Desktop (Desktop/PaxtonsPlayground-<version>), named the way the Downloader codes expect:
+// - PaxtonsPlayground-universal.apk: the original Downloader code (aftv.news/1393096). Works on
+//   Fire TV Sticks and Google TV boxes alike.
+// - app-full-armeabi-v7a-release.apk: the Fire TV Stick code, and in-app updates on Fire TV.
+// - app-full-arm64-v8a-release.apk: in-app updates on ONN and other Google TV boxes.
+// A copy of the renamed universal APK is also left next to the normal build output.
+val ppCollectReleaseApks by tasks.registering {
+    val apkDir = layout.buildDirectory.dir("outputs/apk/full/release")
+    val version = android.defaultConfig.versionName ?: "release"
+    val uploadDir = File(System.getProperty("user.home"), "Desktop/PaxtonsPlayground-$version")
+    doLast {
+        val src = apkDir.get().asFile
+        val universal = File(src, "app-full-universal-release.apk")
+        if (!universal.isFile) {
+            logger.warn("Paxton's Playground: no universal APK found in $src, nothing to collect")
+            return@doLast
+        }
+        val renamed = File(src, "PaxtonsPlayground-universal.apk")
+        universal.copyTo(renamed, overwrite = true)
+        try {
+            uploadDir.mkdirs()
+            renamed.copyTo(File(uploadDir, renamed.name), overwrite = true)
+            listOf("app-full-armeabi-v7a-release.apk", "app-full-arm64-v8a-release.apk").forEach { name ->
+                val apk = File(src, name)
+                if (apk.isFile) apk.copyTo(File(uploadDir, name), overwrite = true)
+            }
+            logger.lifecycle("Paxton's Playground: files to upload are in $uploadDir")
+        } catch (e: Exception) {
+            // Never fail the build over this (for example if macOS hasn't allowed access to the Desktop).
+            logger.warn("Paxton's Playground: couldn't copy to $uploadDir (${e.message}); use $renamed")
+        }
+    }
+}
+tasks.matching { it.name == "assembleFullRelease" }.configureEach { finalizedBy(ppCollectReleaseApks) }
 
 afterEvaluate {
     tasks.withType<L8DexDesugarLibTask>().configureEach {
