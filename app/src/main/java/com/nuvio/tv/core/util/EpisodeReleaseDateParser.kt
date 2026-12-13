@@ -22,6 +22,9 @@ internal fun parseEpisodeReleaseLocalDate(
     val value = raw?.trim()?.takeIf { it.isNotEmpty() } ?: return null
 
     return runCatching { LocalDate.parse(value) }.getOrNull()
+        // Paxton's Playground: a date stored as midnight UTC is a plain air date, not a moment
+        // in time; shifting it into a US time zone would show the day before.
+        ?: PP_MIDNIGHT_UTC.matchEntire(value)?.let { runCatching { LocalDate.parse(it.groupValues[1]) }.getOrNull() }
         ?: parseExplicitReleaseInstant(value)?.atZone(zoneId)?.toLocalDate()
         ?: runCatching { LocalDateTime.parse(value).toLocalDate() }.getOrNull()
         ?: parseEmbeddedReleaseDate(value)
@@ -75,3 +78,5 @@ private fun parseEmbeddedReleaseDate(value: String): LocalDate? =
     ISO_DATE_PATTERN.find(value)?.value?.let { datePortion ->
         runCatching { LocalDate.parse(datePortion) }.getOrNull()
     }
+
+private val PP_MIDNIGHT_UTC = Regex("""(\d{4}-\d{2}-\d{2})T00:00(?::00(?:\.0+)?)?(?:Z|\+00:00)""")

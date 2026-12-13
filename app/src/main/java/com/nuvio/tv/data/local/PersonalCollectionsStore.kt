@@ -182,10 +182,14 @@ class PersonalCollectionsStore @Inject constructor(
     }
 
     /** Adds the title if it is not already on the list. */
-    suspend fun add(collection: PersonalCollection, title: SavedTitle) {
+    suspend fun add(
+        collection: PersonalCollection,
+        title: SavedTitle,
+        profileId: Int = profileManager.activeProfileId.value
+    ) {
         if (title.id.isBlank()) return
         val key = listKey(collection)
-        store().edit { prefs ->
+        store(profileId).edit { prefs ->
             val current = parseTitles(prefs[key])
             if (current.none { it.key == title.key }) {
                 prefs[key] = gson.toJson(listOf(title.copy(addedAt = System.currentTimeMillis())) + current)

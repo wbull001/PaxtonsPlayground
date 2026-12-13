@@ -104,6 +104,12 @@ class HomeCatalogSettingsSyncService @Inject constructor(
     suspend fun pushToRemote(reason: String = "unspecified"): Result<Unit> = withContext(Dispatchers.IO) {
         try {
             val profileId = profileManager.activeProfileId.value
+            // Paxton's Playground: family profiles show the main profile's Home rows and never
+            // save their own, so a family TV can't overwrite what the main profile set up.
+            if (profileId != PP_MAIN_PROFILE_ID) {
+                Log.d(TAG, "Skipping home catalog push for family profile $profileId")
+                return@withContext Result.success(Unit)
+            }
             val syncScope = currentScope(profileId)
                 ?: return@withContext Result.success(Unit)
             val payload = loadLocalPayload()
@@ -141,7 +147,10 @@ class HomeCatalogSettingsSyncService @Inject constructor(
             }
 
             val localPayload = loadLocalPayload()
-            val remoteBlob = fetchRemoteBlob(profileId)
+            // Paxton's Playground: family profiles always load the main profile's Home rows.
+            val remoteBlob = fetchRemoteBlob(
+                if (profileId != PP_MAIN_PROFILE_ID) PP_MAIN_PROFILE_ID else profileId
+            )
             if (currentScope(profileId) != syncScope) {
                 return@withContext Result.success(false)
             }

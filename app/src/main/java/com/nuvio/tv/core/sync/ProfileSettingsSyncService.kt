@@ -68,8 +68,8 @@ private const val FOREGROUND_PULL_MIN_INTERVAL_MS = 60_000L
 private const val SETTINGS_SYNC_PLATFORM = "tv"
 private const val PLAYER_SETTINGS_FEATURE = "player_settings"
 
-/** Paxton's Playground: the main profile. Every other profile follows its settings. */
-private const val PP_MAIN_PROFILE_ID = 1
+/** Paxton's Playground: the main profile everyone else follows. Shared across the sync services. */
+internal const val PP_MAIN_PROFILE_ID = 1
 
 /** Paxton's Playground: features each family profile keeps entirely for itself. */
 private val ppFamilyOwnFeatures = setOf(

@@ -53,6 +53,12 @@ class CollectionSyncService @Inject constructor(
     suspend fun pushToRemote(): Result<Unit> = withContext(Dispatchers.IO) {
         try {
             val profileId = profileManager.activeProfileId.value
+            // Paxton's Playground: family profiles show the main profile's collections and never
+            // save their own, so a family TV can't overwrite what the main profile set up.
+            if (profileId != PP_MAIN_PROFILE_ID) {
+                Log.d(TAG, "Skipping collections push for family profile $profileId")
+                return@withContext Result.success(Unit)
+            }
             val json = collectionsDataStore.exportCurrentProfileJson()
 
             val collectionsJsonElement = if (json.isNullOrBlank()) {
@@ -85,7 +91,10 @@ class CollectionSyncService @Inject constructor(
      */
     suspend fun pullFromRemote(): Result<Boolean> = withContext(Dispatchers.IO) {
         try {
-            val profileId = profileManager.activeProfileId.value
+            val activeProfileId = profileManager.activeProfileId.value
+            // Paxton's Playground: family profiles always load the main profile's collections.
+            val isFamilyProfile = activeProfileId != PP_MAIN_PROFILE_ID
+            val profileId = if (isFamilyProfile) PP_MAIN_PROFILE_ID else activeProfileId
 
             val params = buildJsonObject {
                 put("p_profile_id", profileId)
@@ -106,7 +115,7 @@ class CollectionSyncService @Inject constructor(
 
             // Preserve local if remote is empty but local has data
             val localCollections = collectionsDataStore.getCurrentCollections()
-            if (remoteCollections.isEmpty() && localCollections.isNotEmpty()) {
+            if (!isFamilyProfile && remoteCollections.isEmpty() && localCollections.isNotEmpty()) {
                 Log.w(TAG, "Remote collections empty while local has ${localCollections.size}; preserving local")
                 return@withContext Result.success(false)
             }

@@ -3724,14 +3724,21 @@
     <string name="pp_whats_new_scroll_hint">Press down on the remote to see more</string>
     <string name="pp_whats_new_end_hint">That\'s everything.</string>
     <string-array name="pp_whats_new_bundled">
-        <item>Settings now follow the main account automatically. Your own short list is under My settings.</item>
-        <item>The banner at the top of Home plays a trailer after a few seconds. Turn it off or change the wait in My settings.</item>
-        <item>A heads-up when a movie has a scene during or after the credits.</item>
-        <item>Resuming backs up 10 seconds so you don\'t miss the last line.</item>
-        <item>Intros skip on their own. Recaps skip only if you watched the show in the last day.</item>
-        <item>If a \"movie\" is really just a trailer, you\'ll see when it actually comes out instead.</item>
-        <item>Report a problem from an error screen and the details get sent so it can be fixed.</item>
-        <item>Favorites now shows what the family is watching, your ratings, and everyone\'s favorites.</item>
-        <item>After a movie, Up Next suggests what the family rated highly.</item>
+        <item>New \"Remind me\" bell on movies that aren\'t out yet and on shows that are still running. When it\'s out, it goes on your Watchlist and you get a note on Home.</item>
+        <item>Episode ratings now come straight from IMDb.</item>
+        <item>Episode dates no longer show a day early.</item>
+        <item>Every profile now gets the same collections and Home rows as the main profile.</item>
     </string-array>
+    <!-- Paxton's Playground: Remind me -->
+    <string name="pp_remind_me_movie">Remind me when it\'s out</string>
+    <string name="pp_remind_me_show">Remind me about new episodes</string>
+    <string name="pp_reminder_turn_off">Turn off reminder</string>
+    <string name="pp_reminder_movie_toast">Reminder set. When it\'s out it goes on your Watchlist and you\'ll get a note on Home.</string>
+    <string name="pp_reminder_show_toast">Reminder set. New episodes put it on your Watchlist with a note on Home.</string>
+    <string name="pp_reminder_off_toast">Reminder turned off.</string>
+    <string name="pp_reminders_title">Your reminders</string>
+    <string name="pp_reminders_added">These are on your Watchlist now.</string>
+    <string name="pp_reminder_movie_ready">%1$s is out and ready to watch.</string>
+    <string name="pp_reminder_new_episode">%1$s has a new episode: Season %2$d, Episode %3$d.</string>
+    <string name="pp_reminder_new_episodes">%1$s has new episodes.</string>
 </resources>

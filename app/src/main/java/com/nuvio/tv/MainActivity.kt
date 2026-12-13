@@ -790,6 +790,8 @@ open class MainActivity : ComponentActivity() {
                     com.nuvio.tv.ui.screens.collections.FinishedMoviePromptHost()
                     // Paxton's Playground: "What's new" once after an update, on Home
                     com.nuvio.tv.ui.screens.whatsnew.PpWhatsNewHost()
+                    // Paxton's Playground: "Remind me" finds (movie out, new episode), on Home
+                    com.nuvio.tv.ui.screens.reminders.PpReminderHost()
 
                     var startupDestination = StartupDestination.Loading
                     val surfaceContentReady = hasSeenAuthQrOnFirstLaunch != null &&

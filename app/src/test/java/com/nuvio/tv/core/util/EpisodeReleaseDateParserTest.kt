@@ -14,10 +14,19 @@ class EpisodeReleaseDateParserTest {
     private val eastern = ZoneId.of("America/Detroit")
 
     @Test
-    fun `utc timestamp uses the viewers local episode date`() {
+    fun `midnight utc timestamp is read as a plain air date`() {
+        // Paxton's Playground: midnight UTC is how addons store a bare date, so it is not shifted.
+        assertEquals(
+            LocalDate.of(2026, 7, 16),
+            parseEpisodeReleaseLocalDate("2026-07-16T00:00:00.000Z", eastern)
+        )
+    }
+
+    @Test
+    fun `utc timestamp with a real time uses the viewers local episode date`() {
         assertEquals(
             LocalDate.of(2026, 7, 15),
-            parseEpisodeReleaseLocalDate("2026-07-16T00:00:00.000Z", eastern)
+            parseEpisodeReleaseLocalDate("2026-07-16T02:00:00.000Z", eastern)
         )
     }
 

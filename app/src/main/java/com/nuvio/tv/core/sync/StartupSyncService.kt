@@ -725,6 +725,8 @@ class StartupSyncService @Inject constructor(
             }
 
             val homeCatalogJob = async {
+                // Home rows can point at collections, so they go in after the collections.
+                collectionJob.await()
                 try {
                     homeCatalogSettingsSyncService.pullFromRemote()
                         .onSuccess { applied ->

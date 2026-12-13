@@ -61,7 +61,7 @@ class ImdbEpisodeRatingsRepository @Inject constructor(
         val deferred = inFlightMutex.withLock {
             inFlight[cacheKey] ?: scope.async {
                 try {
-                    fetchEpisodeRatings(tmdbId = normalizedTmdbId).also { result ->
+                    fetchEpisodeRatings(imdbId = normalizedImdbId, tmdbId = normalizedTmdbId).also { result ->
                         cache[cacheKey] = CacheEntry(
                             episodes = result,
                             expiresAtMs = System.currentTimeMillis() + cacheTtlMs
@@ -80,12 +80,31 @@ class ImdbEpisodeRatingsRepository @Inject constructor(
         return deferred.await()
     }
 
-    private suspend fun fetchEpisodeRatings(tmdbId: Int?): List<ExternalEpisodeRating> {
+    private suspend fun fetchEpisodeRatings(imdbId: String?, tmdbId: Int?): List<ExternalEpisodeRating> {
+        // Paxton's Playground: IMDb's own numbers first, looked up by the show's IMDb id.
+        if (!imdbId.isNullOrBlank()) {
+            val fromImdb = fetchFromImdbService(imdbId)
+            if (fromImdb.isNotEmpty()) return fromImdb
+        }
         if (tmdbId != null && tmdbId > 0) {
             return fetchFromSeriesGraph(tmdbId)
         }
 
         return emptyList()
+    }
+
+    private suspend fun fetchFromImdbService(imdbId: String): List<ExternalEpisodeRating> {
+        return try {
+            val response = seriesGraphApi.getImdbSeasonRatings(imdbId.lowercase())
+            if (!response.isSuccessful) {
+                Log.w(tag, "IMDb ratings lookup failed for $imdbId (${response.code()})")
+                return emptyList()
+            }
+            toEpisodeRatings(response.body().orEmpty())
+        } catch (e: Exception) {
+            Log.w(tag, "Error fetching IMDb ratings for $imdbId", e)
+            emptyList()
+        }
     }
 
     private suspend fun fetchFromSeriesGraph(tmdbId: Int): List<ExternalEpisodeRating> {

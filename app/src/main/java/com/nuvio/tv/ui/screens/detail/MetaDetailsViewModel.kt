@@ -1633,7 +1633,10 @@ class MetaDetailsViewModel @Inject constructor(
                         state
                     } else {
                         state.copy(
-                            episodeImdbRatings = addonRatings + ratings,
+                            // Paxton's Playground: when real IMDb numbers came back, show only
+                            // those; mixing in the addon's own scores put other sites' numbers
+                            // under the IMDb logo.
+                            episodeImdbRatings = if (ratings.isNotEmpty()) ratings else addonRatings,
                             isEpisodeRatingsLoading = false,
                             episodeRatingsError = null
                         )

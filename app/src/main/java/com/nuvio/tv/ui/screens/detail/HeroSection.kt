@@ -84,6 +84,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.WatchLater
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.NotificationsNone
+import com.nuvio.tv.ui.screens.reminders.PpReminderAvailability
+import com.nuvio.tv.ui.screens.reminders.PpReminderButtonViewModel
 import androidx.compose.runtime.collectAsState
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.nuvio.tv.data.local.PersonalCollection
@@ -309,6 +313,12 @@ fun HeroContentSection(
 
                         PersonalCollectionHeroButtons(
                             meta = meta,
+                            onFocused = onHeroActionFocused
+                        )
+
+                        PpReminderHeroButton(
+                            meta = meta,
+                            movieNotOutYet = ppStreamingLock != null,
                             onFocused = onHeroActionFocused
                         )
 
@@ -1007,6 +1017,55 @@ private fun MetaInfoDivider() {
         text = "•",
         style = MaterialTheme.typography.labelLarge,
         color = NuvioTheme.extendedColors.textTertiary
+    )
+}
+
+/**
+ * Paxton's Playground: "Remind me". On a movie that can't be streamed yet it waits for the
+ * release; on a show that is still running it waits for each new episode. Either way the title
+ * goes on the Watchlist and a note pops up on Home when it's out.
+ */
+@Composable
+private fun PpReminderHeroButton(
+    meta: Meta,
+    movieNotOutYet: Boolean,
+    onFocused: () -> Unit,
+    viewModel: PpReminderButtonViewModel = hiltViewModel()
+) {
+    val isMovie = meta.type == ContentType.MOVIE
+    val isSeries = meta.type == ContentType.SERIES
+    if (!isMovie && !isSeries) return
+    val context = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(meta.id) { viewModel.load(meta) }
+    val isSet by remember(meta.id, meta.apiType) { viewModel.isSet(meta) }.collectAsState(initial = false)
+    val showAvailability by viewModel.showAvailability.collectAsState()
+    val visible = isSet || (isMovie && movieNotOutYet) ||
+        (isSeries && showAvailability == PpReminderAvailability.AVAILABLE)
+    if (!visible) return
+
+    ActionIconButton(
+        icon = if (isSet) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
+        contentDescription = stringResource(
+            when {
+                isSet -> R.string.pp_reminder_turn_off
+                isMovie -> R.string.pp_remind_me_movie
+                else -> R.string.pp_remind_me_show
+            }
+        ),
+        onClick = {
+            viewModel.toggle(meta, isSet)
+            val message = when {
+                isSet -> R.string.pp_reminder_off_toast
+                isMovie -> R.string.pp_reminder_movie_toast
+                else -> R.string.pp_reminder_show_toast
+            }
+            android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_LONG).show()
+        },
+        selected = isSet,
+        toggleable = true,
+        selectedContainerColor = Color(0xFF60A5FA),
+        selectedContentColor = Color.Black,
+        onFocused = onFocused
     )
 }
 

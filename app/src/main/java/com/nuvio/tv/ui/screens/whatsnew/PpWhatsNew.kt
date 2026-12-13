@@ -67,6 +67,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** The current top-level route, kept in sync by MainActivity. */
 object PpRouteState {
     var currentRoute by mutableStateOf<String?>(null)
+
+    /** True while the "What's new" box is up, so the reminders pop-up waits its turn. */
+    var whatsNewShowing by mutableStateOf(false)
 }
 
 /**
@@ -198,7 +201,7 @@ class PpWhatsNewViewModel @Inject constructor(
     private companion object {
         const val PREFS = "pp_whats_new"
         const val KEY_FIRST_VERSION = "first_installed_version"
-        const val BUNDLED_NOTES_VERSION = "1.3.1"
+        const val BUNDLED_NOTES_VERSION = "1.3.2"
         const val MAX_LINES = 12
         /** Leaving the app for this long (TV turned off, another app) means it was reopened. */
         const val REOPEN_AFTER_MS = 30L * 60L * 1000L
@@ -244,6 +247,11 @@ fun PpWhatsNewHost(viewModel: PpWhatsNewViewModel = hiltViewModel()) {
             }
             else -> false
         }
+    }
+
+    DisposableEffect(Unit) {
+        PpRouteState.whatsNewShowing = true
+        onDispose { PpRouteState.whatsNewShowing = false }
     }
 
     NuvioDialog(

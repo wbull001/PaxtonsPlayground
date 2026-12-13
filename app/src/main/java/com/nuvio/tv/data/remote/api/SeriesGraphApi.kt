@@ -26,4 +26,10 @@ interface SeriesGraphApi {
     suspend fun getSeasonRatings(
         @Path("tmdbId") tmdbId: Int
     ): Response<List<SeriesGraphSeasonRatingsDto>>
+
+    /** Paxton's Playground: real IMDb episode ratings from the service on the Pi, by IMDb id. */
+    @GET("api/shows/imdb/{imdbId}/season-ratings")
+    suspend fun getImdbSeasonRatings(
+        @Path("imdbId") imdbId: String
+    ): Response<List<SeriesGraphSeasonRatingsDto>>
 }
